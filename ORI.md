@@ -1,6 +1,6 @@
 # Ori
 
-Ori は、エディター [Winc](https://github.com/DEEIX-AI/Winc) 0.3.1030（コミット aa7add9d）を自分用に改造したアプリです。2026年12月26日に改造を始めました。DEEIX AI の公式配布物ではありません。2026年12月27日に、名前を Mado から Ori に変えました。ライセンスは Winc と同じ GPL-3.0-or-later です。
+Ori は、エディター [Winc](https://github.com/DEEIX-AI/Winc) 0.3.1030（コミット aa7add9d）に自分用の変更を加えた派生版です。2026年12月26日に変更を始めました。DEEIX AI の公式配布物ではありません。2026年12月27日に、名前を Mado から Ori に変えました。ライセンスは Winc と同じ GPL-3.0-or-later です。
 
 ## Winc から変えたところ
 
