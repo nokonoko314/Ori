@@ -15,6 +15,8 @@ pub(crate) mod latex;
 pub(crate) mod markdown;
 pub(crate) mod pdf;
 pub(crate) mod tables;
+#[cfg(windows)]
+mod web;
 
 /// 能在浏览器中打开的网页文件的扩展名（小写）。
 const PAGE_EXTENSIONS: &[&str] = &["html", "htm", "xhtml"];

@@ -100,6 +100,8 @@ windows = { version = "0.62", default-features = false, features = [
 ] }
 # 实现拖放来源（`IDropSource`）的 `#[implement]` 宏引用此包；版本随 `windows`。
 windows-core = { version = "0.62", default-features = false }
+# HTML 预览：系统自带的 WebView2；加载器静态链接，不需要额外的 DLL。
+webview2-com = "0.39.1"
 windows-sys = { workspace = true, features = [
     "Win32_Foundation",
     "Win32_Graphics_Dwm",

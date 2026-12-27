@@ -113,6 +113,7 @@ fn draw_pane(app: &mut App, frame: &mut Frame<'_>, front: bool) {
         editor::draw_split(app, frame);
         preview::markdown::draw_diagram_view(app, frame);
         git::merge::draw_side_panes(app, frame);
+        editor::kind_band::draw(app, frame);
     }
 }
 

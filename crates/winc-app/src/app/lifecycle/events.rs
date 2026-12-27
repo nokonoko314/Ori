@@ -127,7 +127,7 @@ impl ApplicationHandler<UserEvent> for App {
             use winit::platform::startup_notify::WindowAttributesExtStartupNotify;
             use winit::platform::wayland::WindowAttributesExtWayland;
             use winit::platform::x11::ActiveEventLoopExtX11;
-            attributes = attributes.with_name("winc", "winc");
+            attributes = attributes.with_name("ori", "ori");
             // X11 的停靠栏找不到桌面项（AppImage 不安装桌面项）时显示窗口自身的图标。Wayland 上
             // 图标只由桌面项按 app_id 提供，不设置，也就不必解码。
             if event_loop.is_x11()
@@ -419,6 +419,8 @@ impl App {
                 self.pointer.title_click = None;
                 self.cancel_touch();
                 self.window_frame_changed();
+                #[cfg(windows)]
+                self.window.web.moved();
             }
             WindowEvent::Resized(_) | WindowEvent::ScaleFactorChanged { .. } => {
                 self.cancel_touch();
@@ -586,7 +588,11 @@ impl App {
                 state: ElementState::Pressed,
                 button,
                 ..
-            } => self.on_mouse_down(button),
+            } => {
+                #[cfg(windows)]
+                self.leave_web_preview();
+                self.on_mouse_down(button);
+            }
             WindowEvent::MouseInput {
                 state: ElementState::Released,
                 button,
@@ -1066,6 +1072,8 @@ impl App {
             UserEvent::ReopenEncoding(id, encoding) => self.reopen_with_encoding(id, encoding),
             UserEvent::ShowHex(id) => self.show_hex_now(id),
             UserEvent::ImageReady => self.poll_images(),
+            #[cfg(windows)]
+            UserEvent::WebPreviewReady => self.request_redraw(),
             // 帧由定时处理统一接收，暂停期间无需重绘。
             UserEvent::GifReady => {}
             UserEvent::Terminal => self.poll_terminal(),
@@ -1290,6 +1298,8 @@ impl App {
         }
 
         earliest(&mut wake, self.unseen_reclaim_tick(now));
+        #[cfg(windows)]
+        earliest(&mut wake, self.web_preview_tick(now));
 
         earliest(&mut wake, self.scrollbar_tick(now));
 

@@ -375,7 +375,7 @@ fn diagnostic(problem: &ConfigProblem) -> Diagnostic {
         },
         severity: Some(Severity::Warning),
         message: format!("{}  {}", problem.field, problem.message),
-        source: Some("Winc".into()),
+        source: Some("Ori".into()),
         code: None,
         tags: Default::default(),
         data: None,

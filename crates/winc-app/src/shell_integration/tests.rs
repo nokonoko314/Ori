@@ -124,7 +124,7 @@ fn listing_the_file_types_keeps_other_programs_entries() {
     set_types(&mut registry, false);
     assert!(!types_on(&registry));
     assert_eq!(registry.value(json, "other.json"), Some(""));
-    assert_eq!(registry.value(json, "winc.JSON"), None);
+    assert_eq!(registry.value(json, "ori.JSON"), None);
     assert!(!registry.has_key(false, r"Software\Classes\.MD\OpenWithProgids"));
     assert!(!registry.has_key(false, r"Software\Classes\.MD"));
     // 记为关：安装程序默认会列入，升级时据此保持关着。
@@ -145,7 +145,7 @@ fn registering_default_apps_writes_no_default_program() {
             .all(|(_, key)| !key.starts_with(r"Software\Classes\."))
     );
     let files = format!(r"{CAPABILITIES}\FileAssociations");
-    assert_eq!(registry.value(&files, ".txt"), Some("winc.file"));
-    let command = registry.value(r"Software\Classes\winc.file\shell\open\command", "");
+    assert_eq!(registry.value(&files, ".txt"), Some("ori.file"));
+    let command = registry.value(r"Software\Classes\ori.file\shell\open\command", "");
     assert_eq!(command, Some(r#""C:\Portable\winc.exe" "%1""#));
 }

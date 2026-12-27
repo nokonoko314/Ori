@@ -385,7 +385,7 @@ workspace-remote-starting = Starting the server program on { $host }…
 workspace-remote-canceled = Connection canceled
 workspace-remote-failed = Couldn’t connect to { $host }: { $error }
 workspace-remote-not-project = “{ $name }” isn’t a folder or project file
-workspace-remote-no-server = the installation is missing the remote server program; reinstall Winc
+workspace-remote-no-server = the installation is missing the remote server program; reinstall Ori
 workspace-remote-server-offline =
     Couldn’t download remote server: { $reason }
     URL: { $url }
@@ -418,7 +418,7 @@ workspace-notice-cancel = Cancel
 workspace-notice-release-notes = View Release Notes
 workspace-release-notes-title = Release Notes
 workspace-release-notes-missing = There are no release notes for { $version } yet. Earlier releases are shown below.
-workspace-release-notes-updated = Winc was updated to { $version }
+workspace-release-notes-updated = Ori was updated to { $version }
 workspace-rename-branch-title = Rename Branch
 workspace-rename-branch-placeholder = Branch name
 workspace-rename-branch-hint = { common-key-enter } Rename
@@ -667,7 +667,7 @@ workspace-save-admin = Retry as Administrator…
 workspace-save-admin-cancelled = Saving as administrator was canceled
 workspace-save-admin-failed = Writing as administrator failed
 workspace-save-admin-unavailable = Can’t ask for administrator rights: no authorization agent (pkexec) is available
-workspace-save-admin-prompt = Winc wants to save “{ $name }” as administrator.
+workspace-save-admin-prompt = Ori wants to save “{ $name }” as administrator.
 workspace-saved = Saved { $name }
 workspace-move-already-open = The other window already has { $names } open. These tabs stayed here.
 workspace-move-saving-one = “{ $name }” is still saving and wasn’t moved
@@ -729,7 +729,7 @@ workspace-font-unusable = This font can’t be used; choose another font
 workspace-stdin-title = Standard Input
 workspace-stdin-read-failed = Couldn’t read standard input: { $error }
 workspace-stdin-truncated = Only the first { $size } MB of standard input was read
-workspace-backup-locked = This folder is open in another Winc window; unsaved changes in this window won’t be backed up automatically
+workspace-backup-locked = This folder is open in another Ori window; unsaved changes in this window won’t be backed up automatically
 workspace-backup-failed = Couldn’t back up unsaved changes: { $error }
 
 workspace-recent-clear = Clear

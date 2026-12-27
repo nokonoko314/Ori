@@ -8,6 +8,7 @@ pub(in crate::view) mod color_picker;
 mod glyphs;
 mod hex;
 pub(super) mod hint;
+pub(super) mod kind_band;
 mod minimap;
 mod picture;
 mod placeholder;
@@ -221,6 +222,25 @@ fn draw_surface(app: &mut App, frame: &mut Frame<'_>) -> Option<usize> {
                     None => draw_placeholder(app, frame, t!("editor-page-gone"), &[]),
                 }
             }
+        }
+        return None;
+    }
+    // HTML：编辑区由浏览器组件覆盖（见 `App::sync_web_preview`），这里只铺底色或说明失败原因。
+    #[cfg(windows)]
+    if app.editor.documents[index].preview_kind() == Some(winc_editor::PreviewKind::Html)
+        && app.display_mode() == Some(winc_editor::PreviewMode::Preview)
+    {
+        use PlaceholderAction::*;
+        match app.window.web.failed().map(str::to_owned) {
+            Some(reason) => {
+                let message = t!("editor-preview-failed", reason = reason);
+                let actions = [
+                    (Retry, t!("editor-retry")),
+                    (ShowSource, t!("editor-show-source")),
+                ];
+                draw_placeholder(app, frame, message, &actions);
+            }
+            None => frame.surface(app.layout.editor, app.palette.editor_bg),
         }
         return None;
     }

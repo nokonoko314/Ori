@@ -85,16 +85,16 @@ pub fn cache_dir() -> Option<PathBuf> {
     }
     let home = || std::env::var_os("HOME").map(PathBuf::from);
     if cfg!(target_os = "macos") {
-        home().map(|home| home.join("Library").join("Caches").join("winc"))
+        home().map(|home| home.join("Library").join("Caches").join("ori"))
     } else if cfg!(target_os = "windows") {
         std::env::var_os("LOCALAPPDATA")
             .map(PathBuf::from)
             .or_else(home)
-            .map(|dir| dir.join("winc").join("cache"))
+            .map(|dir| dir.join("ori").join("cache"))
     } else {
         xdg_dir("XDG_CACHE_HOME")
             .or_else(|| home().map(|home| home.join(".cache")))
-            .map(|dir| dir.join("winc"))
+            .map(|dir| dir.join("ori"))
     }
 }
 
@@ -111,20 +111,16 @@ pub(crate) fn user_config_dir() -> Option<PathBuf> {
     let home = || std::env::var_os("HOME").map(PathBuf::from);
 
     if cfg!(target_os = "macos") {
-        home().map(|home| {
-            home.join("Library")
-                .join("Application Support")
-                .join("winc")
-        })
+        home().map(|home| home.join("Library").join("Application Support").join("ori"))
     } else if cfg!(target_os = "windows") {
         std::env::var_os("APPDATA")
             .map(PathBuf::from)
             .or_else(home)
-            .map(|dir| dir.join("winc"))
+            .map(|dir| dir.join("ori"))
     } else {
         xdg_dir("XDG_CONFIG_HOME")
             .or_else(|| home().map(|home| home.join(".config")))
-            .map(|dir| dir.join("winc"))
+            .map(|dir| dir.join("ori"))
     }
 }
 

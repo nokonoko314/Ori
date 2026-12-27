@@ -252,7 +252,7 @@ fn template(root: &Path, adapter: &str, debug: Option<&str>) -> String {
     let note = t!("config-run-template-note");
     let mut commands = detect_commands(root);
     if commands.is_empty() {
-        commands.push(("example".to_owned(), "echo \"Hello from Winc\"".to_owned()));
+        commands.push(("example".to_owned(), "echo \"Hello from Ori\"".to_owned()));
     }
     let items = commands.iter().map(|(name, command)| {
         let (name, command) = (string(name), string(command));

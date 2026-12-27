@@ -624,5 +624,24 @@ fn preview_key(kind: PreviewKind) -> &'static str {
         PreviewKind::Table => "table",
         PreviewKind::Latex => "latex",
         PreviewKind::Mermaid => "mermaid",
+        PreviewKind::Html => "html",
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// 選んだ表示方法は、すべての種類で次の起動に引き継がれる。
+    #[test]
+    fn every_kind_keeps_its_mode_across_restarts() {
+        for kind in PreviewKind::ALL {
+            let mut state = winc_config::State::default();
+            let key = preview_key(kind).to_owned();
+            state.preview_modes.insert(key, "preview".to_owned());
+            let state = winc_config::State::parse(&state.to_json());
+            let mode = preview_defaults(&state)[kind as usize];
+            assert_eq!(mode, PreviewMode::Preview, "{kind:?}");
+        }
     }
 }

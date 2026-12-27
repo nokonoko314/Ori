@@ -21,6 +21,7 @@ impl Document {
             && self.picture.is_none()
             && (self.table.is_none() || self.split)
             && !self.rendered
+            && !self.web
             && self.diff.is_none()
             && self.log.is_none()
             && self.hex.is_none()
@@ -56,7 +57,7 @@ impl Document {
 
     /// 是否正在只看预览（SVG 的图、排好版的 Markdown 或 csv 的表格）。
     pub(super) fn previewing(&self) -> bool {
-        self.picture.is_some() || self.rendered || (self.table.is_some() && !self.split)
+        self.picture.is_some() || self.rendered || self.web || (self.table.is_some() && !self.split)
     }
 
     /// 文本是否可以编辑。
@@ -97,6 +98,7 @@ impl Document {
         if self.previewing() {
             self.picture = None;
             self.rendered = false;
+            self.web = false;
             self.readonly = self.readonly_before_preview;
         }
         if mode != PreviewMode::Preview {
@@ -119,6 +121,7 @@ impl Document {
                     self.rendered = true
                 }
                 PreviewKind::Table => self.table = Some(TableView::loading(self.revision)),
+                PreviewKind::Html => self.web = true,
             }
         }
         true

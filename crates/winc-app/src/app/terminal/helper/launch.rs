@@ -585,8 +585,10 @@ fn read_registry_env_string(
     if status != ERROR_SUCCESS {
         return None;
     }
-    let len = (bytes as usize / 2).saturating_sub(1);
-    Some(String::from_utf16_lossy(&buf[..len.min(buf.len())]))
+    // 変数を展開した値（`REG_EXPAND_SZ`）では、返る長さに終端の NUL が 2 つ含まれることがある。
+    // 長さから引かずに、最初の NUL までを値とする。
+    let len = buf.iter().position(|&c| c == 0).unwrap_or(buf.len());
+    Some(String::from_utf16_lossy(&buf[..len]))
 }
 
 /// 运行配置可能在登录环境就绪前就已排队，向辅助进程发送时才补上套接字。
@@ -652,5 +654,22 @@ mod tests {
             merged,
             r"C:\Custom\bin;C:\Windows\System32\;C:\Program Files\Git\cmd;C:\Users\me\.cargo\bin"
         );
+    }
+
+    /// 終端文字が残ると、子プロセスに渡す環境変数の並びが壊れ、端末を開けない（エラー 87）。
+    #[cfg(windows)]
+    #[test]
+    fn registry_path_has_no_terminator_inside() {
+        use windows_sys::Win32::System::Registry::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE};
+        let system = super::read_registry_env_string(
+            HKEY_LOCAL_MACHINE,
+            r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment",
+            "Path",
+        );
+        let user = super::read_registry_env_string(HKEY_CURRENT_USER, "Environment", "Path");
+        assert!(system.is_some());
+        for path in [system, user].into_iter().flatten() {
+            assert_eq!(path.chars().filter(|&c| c == '\0').count(), 0);
+        }
     }
 }

@@ -31,5 +31,5 @@ fn main() {
         build_icon::app_resources(&ico, ICON_GROUP, version.trim()).expect("生成 Windows 资源");
     let out = Path::new(&var("OUT_DIR").expect("Cargo 总是设置 OUT_DIR")).join("winc.res");
     std::fs::write(&out, res).expect("写入资源文件");
-    println!("cargo:rustc-link-arg-bin=winc={}", out.display());
+    println!("cargo:rustc-link-arg-bin=ori={}", out.display());
 }

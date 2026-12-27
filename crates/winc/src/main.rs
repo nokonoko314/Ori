@@ -100,12 +100,12 @@ mod tests {
         }
         assert_eq!(
             strings.get("FileDescription").map(String::as_str),
-            Some("Winc")
+            Some("Ori")
         );
-        assert_eq!(strings.get("ProductName").map(String::as_str), Some("Winc"));
+        assert_eq!(strings.get("ProductName").map(String::as_str), Some("Ori"));
         assert_eq!(
             strings.get("OriginalFilename").map(String::as_str),
-            Some("winc.exe")
+            Some("ori.exe")
         );
         assert_eq!(
             strings.get("FileVersion").map(String::as_str),

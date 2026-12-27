@@ -1348,11 +1348,11 @@ pub(crate) fn user_state_dir() -> Option<PathBuf> {
         std::env::var_os("LOCALAPPDATA")
             .map(PathBuf::from)
             .or_else(home)
-            .map(|dir| dir.join("winc"))
+            .map(|dir| dir.join("ori"))
     } else {
         crate::files::xdg_dir("XDG_STATE_HOME")
             .or_else(|| home().map(|home| home.join(".local").join("state")))
-            .map(|dir| dir.join("winc"))
+            .map(|dir| dir.join("ori"))
     }
 }
 
@@ -1492,7 +1492,7 @@ fn favorite_branches(json: Option<&Json>) -> BTreeMap<PathBuf, Vec<(bool, String
 
 /// 读取 `previewMode`：对象按种类取各自的方式，字符串用于全部种类。
 fn preview_modes(json: Option<&Json>) -> BTreeMap<String, String> {
-    const KINDS: [&str; 5] = ["markdown", "svg", "table", "latex", "mermaid"];
+    const KINDS: [&str; 6] = ["markdown", "svg", "table", "latex", "mermaid", "html"];
     let valid = |mode: &&str| matches!(*mode, "split" | "preview");
     match json {
         Some(Json::Object(modes)) => (modes.iter())

@@ -403,6 +403,9 @@ pub enum UserEvent {
     ShowHex(DocumentId),
     /// 后台完成了一张图片的解码，或一个 SVG 的绘制。
     ImageReady,
+    /// HTML 预览的浏览器组件已就绪或失败，重新绘制。
+    #[cfg(windows)]
+    WebPreviewReady,
     /// 后台已处理一帧 GIF，唤醒事件循环以检查显示时刻。
     GifReady,
     /// 粘贴到文件树中的文件已在后台复制完成：复制好的新路径、失败的原因（没有失败时为 `None`），

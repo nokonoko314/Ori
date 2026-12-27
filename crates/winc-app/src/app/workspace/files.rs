@@ -704,6 +704,15 @@ impl App {
         if self.run_doc_tab_action(index, action) {
             return;
         }
+        // 未保存过的 HTML 也能预览，不要求有路径。
+        #[cfg(windows)]
+        if self.editor.documents[index].preview_kind() == Some(winc_editor::PreviewKind::Html) {
+            match action {
+                PlaceholderAction::Retry => return self.retry_web_preview(),
+                PlaceholderAction::ShowSource => return self.toggle_preview(),
+                _ => {}
+            }
+        }
         let Some(path) = self.editor.documents[index].path.clone() else {
             return;
         };

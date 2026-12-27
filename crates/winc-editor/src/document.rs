@@ -302,16 +302,19 @@ pub enum PreviewKind {
     Latex,
     /// Mermaid：整个文件按一张图排版，预览只读。
     Mermaid,
+    /// HTML：预览由系统的浏览器组件（WebView2）显示，只读；仅 Windows。
+    Html,
 }
 
 impl PreviewKind {
     /// 全部种类。
-    pub const ALL: [PreviewKind; 5] = [
+    pub const ALL: [PreviewKind; 6] = [
         PreviewKind::Svg,
         PreviewKind::Markdown,
         PreviewKind::Table,
         PreviewKind::Latex,
         PreviewKind::Mermaid,
+        PreviewKind::Html,
     ];
 
     /// 是否按 Markdown 预览排版（Markdown，以及转换成 Markdown 的 LaTeX、Mermaid）。
@@ -330,6 +333,7 @@ impl PreviewKind {
             "csv" | "tsv" => Some(PreviewKind::Table),
             "latex" => Some(PreviewKind::Latex),
             "mermaid" => Some(PreviewKind::Mermaid),
+            "html" if cfg!(windows) => Some(PreviewKind::Html),
             _ => None,
         }
     }
@@ -597,6 +601,8 @@ pub struct Document {
     ///
     /// SVG 的预览使用 `picture`。
     rendered: bool,
+    /// 是否只看 HTML 的预览：编辑区由浏览器组件覆盖，文档暂时只读。
+    web: bool,
     /// 不对应文件的只读标签（格式化工具的输出、安装说明）的标题。
     pub title: Option<String>,
     /// 未命名文档在标签上显示的名字（见 [`Document::make_untitled`]）；为 `None` 时显示
@@ -763,6 +769,7 @@ impl Document {
         copy.preview_locked = self.preview_locked;
         copy.split = self.split;
         copy.rendered = self.rendered;
+        copy.web = self.web;
         copy.readonly_before_preview = self.readonly_before_preview;
         copy.highlighter = Highlighter::new(self.highlighter.language());
         copy.language_chosen = self.language_chosen;
@@ -817,6 +824,7 @@ impl Document {
             readonly_before_preview: false,
             split: false,
             rendered: false,
+            web: false,
             title: None,
             untitled_name: None,
             empty_origin: text.rope().is_some_and(|rope| rope.len_chars() == 0),

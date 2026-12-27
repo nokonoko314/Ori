@@ -75,6 +75,16 @@ fn draw_split_content(app: &mut App, frame: &mut Frame<'_>, divider: Rect) {
         }
         return;
     }
+    #[cfg(windows)]
+    if kind == Some(winc_editor::PreviewKind::Html) {
+        if let Some(reason) = app.window.web.failed().map(str::to_owned) {
+            let message = t!("editor-preview-failed", reason = reason);
+            let line = Rect::new(area.x + 16.0, area.y + 16.0, area.w - 32.0, 20.0);
+            let text = ellipsize(frame, &message, app.fonts.ui_small, line.w);
+            ui_text_small(frame, app, line.x, line, &text, app.palette.error, area);
+        }
+        return;
+    }
     if app.preview.split.doc != Some(id) {
         return;
     }

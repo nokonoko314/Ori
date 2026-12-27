@@ -691,6 +691,8 @@ impl App {
             let size = (size.width, size.height);
             (self.frame.frame_log).record(elapsed, refresh, size, reclaimed);
         }
+        #[cfg(windows)]
+        self.sync_web_preview();
         self.refresh_hover();
         if let Some(then) = self.frame.after_paint.take() {
             then(self);
@@ -874,6 +876,9 @@ pub(in crate::app) enum UnseenReclaim {
 
 /// 系统窗口及其状态：窗口句柄、是否有焦点、是否隐藏、是否由应用绘制窗口按钮、保存的位置。
 pub struct WindowState {
+    /// HTML 预览的浏览器组件；须在窗口句柄之前释放，因此排在最前。
+    #[cfg(windows)]
+    pub(crate) web: crate::windows::webview::WebPreview,
     pub(in crate::app) handle: Option<Arc<Window>>,
     /// 是否由应用绘制标题栏和窗口按钮（见 `lifecycle::title_bar`）。
     pub(crate) controls: bool,
@@ -942,6 +947,8 @@ pub struct WindowState {
 impl Default for WindowState {
     fn default() -> Self {
         Self {
+            #[cfg(windows)]
+            web: Default::default(),
             handle: None,
             controls: false,
             buttons: WindowControls::default(),
