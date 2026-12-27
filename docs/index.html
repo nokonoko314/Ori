@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;800&display=swap">
 <style>
-:root{--ink:#1d1d1f;--paper:#f5f5f7;--dark:#1f232b;--blue:#2751a5;--pdf:#8a4145;--image:#3f706b;--sheet:#46704f;--markdown:#5b5380;--side:clamp(20px,5vw,80px);--gap:clamp(80px,11vw,160px)}
+:root{--ink:#1d1d1f;--paper:#f5f5f7;--dark:#1f232b;--blue:#2751a5;--pdf:#8a4145;--image:#3f706b;--sheet:#46704f;--markdown:#5b5380;--word:#43587f;--slide:#7b4a69;--web:#96603c;--side:clamp(20px,5vw,80px);--gap:clamp(80px,11vw,160px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.85 "Noto Sans JP","Yu Gothic UI","Hiragino Sans",sans-serif}
@@ -51,9 +51,9 @@ img,video{display:block;max-width:100%}
 .hero h1{margin-top:clamp(32px,4.5vw,64px)}
 .say{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px;margin-top:28px}
 .say p{max-width:31em}
-.pick{display:flex;gap:10px;margin:clamp(36px,4.5vw,60px) 0 18px}
-.pick button{display:flex;align-items:center;gap:10px;padding:8px 20px 8px 10px;border:2px solid transparent;border-radius:10px;background:none;color:#fff;font-family:inherit;font-size:17px;font-weight:600;line-height:1.4;cursor:pointer}
-.pick img{width:44px;height:44px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(36px,4.5vw,60px) 0 18px}
+.pick button{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 8px;border:2px solid transparent;border-radius:10px;background:none;color:#fff;font-family:inherit;font-size:17px;font-weight:600;line-height:1.4;cursor:pointer}
+.pick img{width:40px;height:40px}
 .pick button:hover{border-color:#ffffff80}
 .pick [aria-pressed=true]{border-color:#fff}
 .stage{position:relative;aspect-ratio:16/9}
@@ -68,6 +68,16 @@ img,video{display:block;max-width:100%}
 
 .types ul{list-style:none;display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(8px,2vw,32px);margin-top:clamp(36px,5vw,72px)}
 .types li img{width:100%;height:auto}
+
+.formats{padding-top:0}
+.formats table{width:100%;border-collapse:collapse;margin-top:clamp(32px,4vw,56px)}
+.formats th,.formats td{padding:14px 20px 14px 0;border-bottom:1px solid #d3d3d8;text-align:left;vertical-align:top;line-height:1.6}
+.formats thead th{border-bottom:2px solid var(--ink);font-size:15px}
+.formats tbody th{font-weight:600}
+.formats .group th{padding-top:36px;font-size:20px;font-weight:800;border-bottom-color:var(--ink)}
+.formats .c{width:4.6em;text-align:center;padding-right:0;font-weight:600;white-space:nowrap}
+.formats .no{color:#6a6a70;font-weight:400}
+.formats td small{display:block;font-size:14px;color:#55555b}
 
 .light{background:var(--blue);color:#fff}
 .nums{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:40px;margin:clamp(36px,5vw,72px) 0}
@@ -102,6 +112,14 @@ footer img{width:230px}
   .pick button{flex-direction:column;gap:4px;padding:8px 0;font-size:13px}
   .stage{aspect-ratio:1}
   .stage .left{object-position:left}
+  .stage .right{object-position:right}
+  .formats td:nth-child(2){font-size:13px}
+  .formats th,.formats td{padding:12px 8px 12px 0}
+  .formats .c{width:2.6em;padding-right:0}
+  .formats tbody th{font-size:14px}
+  .formats .group th{font-size:18px}
+  .formats td small{font-size:12.5px}
+  .formats tbody tr:not(.group) th{width:6.6em}
   .html .window{margin-inline:calc(-1*var(--side));border-radius:0}
   .types ul{grid-template-columns:repeat(4,1fr);gap:16px}
   .nums,.two{grid-template-columns:minmax(0,1fr)}
@@ -114,7 +132,7 @@ footer img{width:230px}
 <div class="hero" id="hero">
   <header class="wrap top">
     <a class="logo" href="./"><img src="ori-icon.svg" alt="">Ori</a>
-    <nav><a class="opt" href="#film">動画</a><a class="opt" href="#light">軽さ</a><a href="#ask">質問</a><a href="#get">ダウンロード</a></nav>
+    <nav><a class="opt" href="#film">動画</a><a class="opt" href="#formats">対応形式</a><a class="opt" href="#light">軽さ</a><a href="#ask">質問</a><a href="#get">ダウンロード</a></nav>
   </header>
   <div class="wrap">
     <h1><span>Windowsの</span><span>プレビューを、</span><br><span>ひとつに。</span></h1>
@@ -125,16 +143,22 @@ footer img{width:230px}
     <div class="pick" role="group" aria-label="見るファイルの種類">
       <button type="button" data-k="pdf" aria-pressed="true"><img src="pdf.svg" alt="">PDF</button>
       <button type="button" data-k="image" aria-pressed="false"><img src="image.svg" alt="">画像</button>
+      <button type="button" data-k="word" aria-pressed="false"><img src="word.svg" alt="">Word</button>
       <button type="button" data-k="sheet" aria-pressed="false"><img src="sheet.svg" alt="">Excel</button>
+      <button type="button" data-k="slide" aria-pressed="false"><img src="slide.svg" alt="">PowerPoint</button>
+      <button type="button" data-k="web" aria-pressed="false"><img src="web.svg" alt="">HTML</button>
       <button type="button" data-k="markdown" aria-pressed="false"><img src="markdown.svg" alt="">Markdown</button>
     </div>
     <div class="window stage">
       <img class="on" id="s-pdf" src="k0.webp" alt="OriでPDFのお品書きを開いた画面">
       <img id="s-image" src="k1.webp" alt="Oriでラテの写真を使った画像を開いた画面">
+      <img id="s-word" src="docx.webp" alt="OriでWordの試飲メモを開いた画面">
+      <img id="s-slide" src="pptx.webp" alt="OriでPowerPointの提案資料を開き、2枚のスライドが並んだ画面">
+      <img class="right" id="s-web" src="html.webp" alt="OriでHTMLファイルを開き、左にコード、右に見た目が並んだ画面">
       <img class="left" id="s-sheet" src="k2.webp" alt="Oriで注文の一覧が入ったExcelファイルを開いた画面">
       <img id="s-markdown" src="k3.webp" alt="Oriで写真と表の入ったMarkdownの会議メモを開いた画面">
     </div>
-    <p class="small">Oriの実際の画面です。ファイルの中のコーヒー店は架空のものです。</p>
+    <p class="small">Oriの実際の画面です。ファイルの中のコーヒー店は架空のものです。ほかの形式は<a href="#formats">対応表</a>で確認できます。</p>
   </div>
 </div>
 
@@ -157,6 +181,35 @@ footer img{width:230px}
       <li><img src="pdf.svg" alt="PDF"></li><li><img src="image.svg" alt="画像"></li><li><img src="web.svg" alt="HTML"></li><li><img src="word.svg" alt="Word"></li>
       <li><img src="sheet.svg" alt="Excel"></li><li><img src="slide.svg" alt="PowerPoint"></li><li><img src="markdown.svg" alt="Markdown"></li><li><img src="text.svg" alt="テキスト"></li>
     </ul>
+  </div></section>
+
+  <section class="band formats" id="formats"><div class="wrap">
+    <h2>見られるファイル、編集できるファイル。</h2>
+    <table>
+      <thead><tr><th scope="col">種類</th><th scope="col">拡張子</th><th scope="col" class="c">見る</th><th scope="col" class="c">編集</th></tr></thead>
+      <tbody><tr class="group"><th colspan="4" scope="rowgroup">見ながら編集できる</th></tr>
+        <tr><th scope="row">HTML</th><td>.html<small>コードを直すと、見た目もすぐ変わります。</small></td><td class="c">○</td><td class="c">○</td></tr>
+        <tr><th scope="row">Markdown</th><td>.md</td><td class="c">○</td><td class="c">○</td></tr>
+        <tr><th scope="row">SVG</th><td>.svg<small>絵ではなく、コードを編集します。</small></td><td class="c">○</td><td class="c">○</td></tr>
+        <tr><th scope="row">CSV</th><td>.csv .tsv</td><td class="c">○</td><td class="c">○</td></tr>
+        <tr><th scope="row">テキストとコード</th><td>.txt .json .py など</td><td class="c">○</td><td class="c">○</td></tr>
+      </tbody>
+      <tbody><tr class="group"><th colspan="4" scope="rowgroup">見るだけ</th></tr>
+        <tr><th scope="row">PDF</th><td>.pdf</td><td class="c">○</td><td class="c no">×</td></tr>
+        <tr><th scope="row">Word</th><td>.docx<small>文字と画像を、読みやすく並べ直して表示します。元のページの形とは違います。</small></td><td class="c">○</td><td class="c no">×</td></tr>
+        <tr><th scope="row">Excel</th><td>.xlsx</td><td class="c">○</td><td class="c no">×</td></tr>
+        <tr><th scope="row">PowerPoint</th><td>.pptx</td><td class="c">○</td><td class="c no">×</td></tr>
+        <tr><th scope="row">画像</th><td>.png .jpg .gif .webp .bmp .tiff .ico</td><td class="c">○</td><td class="c no">×</td></tr>
+        <tr><th scope="row">電子書籍</th><td>.epub</td><td class="c">○</td><td class="c no">×</td></tr>
+      </tbody>
+      <tbody><tr class="group"><th colspan="4" scope="rowgroup">見られない</th></tr>
+        <tr><th scope="row">動画、音声</th><td>.mp4 .mp3 など<small>HTMLに埋め込んだものは、HTMLのプレビューの中で再生できます。</small></td><td class="c no">×</td><td class="c no">×</td></tr>
+        <tr><th scope="row">古い形式のOffice</th><td>.doc .xls .ppt</td><td class="c no">×</td><td class="c no">×</td></tr>
+        <tr><th scope="row">一部の画像</th><td>.heic .avif</td><td class="c no">×</td><td class="c no">×</td></tr>
+        <tr><th scope="row">圧縮ファイル</th><td>.zip など</td><td class="c no">×</td><td class="c no">×</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:20px">見られないファイルも、Oriの画面にあるボタンから、いつものアプリで開けます。</p>
   </div></section>
 
   <section class="light band" id="light"><div class="wrap">
