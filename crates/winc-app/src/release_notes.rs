@@ -35,7 +35,7 @@ pub enum Scope {
 /// 返回语言 `locale` 的更新日志的地址。
 pub(crate) fn url(locale: Locale) -> String {
     let file = match locale {
-        Locale::ZhCn | Locale::EnUs => "notes.md",
+        Locale::ZhCn | Locale::EnUs | Locale::JaJp => "notes.md",
     };
     format!("{NOTES}{file}")
 }
@@ -44,14 +44,14 @@ pub(crate) fn url(locale: Locale) -> String {
 #[cfg_attr(target_os = "macos", allow(dead_code))]
 pub(crate) fn downloads(locale: Locale) -> &'static str {
     match locale {
-        Locale::ZhCn | Locale::EnUs => "https://github.com/nokonoko314/Ori/releases",
+        Locale::ZhCn | Locale::EnUs | Locale::JaJp => "https://github.com/nokonoko314/Ori/releases",
     }
 }
 
 /// 返回语言 `locale` 的、在浏览器中查看完整更新日志的页面地址。
 pub(crate) fn page(locale: Locale) -> &'static str {
     match locale {
-        Locale::ZhCn | Locale::EnUs => "https://github.com/nokonoko314/Ori/releases",
+        Locale::ZhCn | Locale::EnUs | Locale::JaJp => "https://github.com/nokonoko314/Ori/releases",
     }
 }
 

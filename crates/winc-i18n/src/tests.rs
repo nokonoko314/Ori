@@ -111,6 +111,8 @@ fn chinese_tags_pick_the_script_matching_locale() {
     assert_eq!(Locale::matching("zh"), Some(Locale::ZhCn));
     assert_eq!(Locale::matching("zh_TW"), Some(Locale::ZhCn));
     assert_eq!(Locale::matching("en-GB"), Some(Locale::EnUs));
+    assert_eq!(Locale::matching("ja"), Some(Locale::JaJp));
+    assert_eq!(Locale::matching("ja_JP"), Some(Locale::JaJp));
     assert_eq!(Locale::matching("fr-FR"), None);
     for tag in ["zh-Hant", "zh-Hant-HK", "zh-HK", "zh-TW", "yue-Hant-HK"] {
         assert!(Locale::is_traditional_chinese(tag), "{tag}");

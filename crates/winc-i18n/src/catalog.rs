@@ -13,6 +13,8 @@ macro_rules! catalog {
         const ZH_CN: &[&str] = &[$(include_str!(concat!("../locales/zh-CN/", $file, ".ftl"))),+];
         /// 英文的各文件内容，顺序与 [`FILES`] 一致。
         const EN_US: &[&str] = &[$(include_str!(concat!("../locales/en-US/", $file, ".ftl"))),+];
+        /// 日文的各文件内容，顺序与 [`FILES`] 一致。
+        const JA_JP: &[&str] = &[$(include_str!(concat!("../locales/ja-JP/", $file, ".ftl"))),+];
     };
 }
 
@@ -37,6 +39,7 @@ pub(crate) fn sources(locale: Locale) -> impl Iterator<Item = (&'static str, &'s
     let sources = match locale {
         Locale::ZhCn => ZH_CN,
         Locale::EnUs => EN_US,
+        Locale::JaJp => JA_JP,
     };
     FILES.iter().copied().zip(sources.iter().copied())
 }

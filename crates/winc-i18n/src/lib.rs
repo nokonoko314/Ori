@@ -176,7 +176,7 @@ fn bundle(locale: Locale) -> &'static Bundle {
     static BUNDLES: [OnceLock<Bundle>; Locale::COUNT] = [const { OnceLock::new() }; Locale::COUNT];
     BUNDLES[locale.index()].get_or_init(|| {
         let mut bundle = Bundle::new_concurrent(vec![locale.langid()]);
-        // 不在代入的参数两侧插入 Unicode 方向隔离符（U+2068、U+2069）：两种语言都是从左到右书写，
+        // 不在代入的参数两侧插入 Unicode 方向隔离符（U+2068、U+2069）：各内置语言都是从左到右书写，
         // 隔离符会作为不可见字符进入复制的文本和宽度计算。
         bundle.set_use_isolating(false);
         for (file, source) in catalog::sources(locale) {
@@ -228,7 +228,7 @@ fn lookup_active(id: &str, args: Option<&FluentArgs>) -> String {
     } else {
         locale()
     };
-    for locale in [primary, Locale::SOURCE] {
+    for locale in [primary, Locale::FALLBACK, Locale::SOURCE] {
         let bundle = bundle(locale);
         if let Some(pattern) = bundle.get_message(id).and_then(|message| message.value()) {
             let mut errors = Vec::new();

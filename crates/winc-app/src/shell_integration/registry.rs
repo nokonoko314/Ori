@@ -365,11 +365,12 @@ pub(super) struct Menu<'a> {
 }
 
 /// 返回右键菜单上文件和文件夹两项的文字，同安装程序的 `OpenFileVerb`、`OpenFolderVerb`：
-/// 中文有译文，其他语言用英文，安装程序也按系统的语言选。
+/// 中文和日文有译文，其他语言用英文，安装程序也按系统的语言选。
 pub(super) fn menu_labels(locale: Locale) -> (&'static str, &'static str) {
     match locale {
         Locale::ZhCn => ("通过 Ori 打开", "在 Ori 中打开"),
         Locale::EnUs => ("Open with Ori", "Open in Ori"),
+        Locale::JaJp => ("Ori で開く", "Ori で開く"),
     }
 }
 
@@ -448,6 +449,7 @@ pub(super) fn capability_description(locale: Locale) -> &'static str {
     match locale {
         Locale::ZhCn => "更轻、更快、更舒适的桌面编辑器",
         Locale::EnUs => "A lighter, faster, more comfortable desktop editor",
+        Locale::JaJp => "軽くて速い、快適なデスクトップエディター",
     }
 }
 

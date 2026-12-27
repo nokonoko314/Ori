@@ -1,0 +1,629 @@
+## Common
+
+workspace-open-folder-first = 先にフォルダーを開いてください
+workspace-no-open-file = 開いているファイルがありません
+workspace-file-outside-folders = 現在のファイルは、開いているフォルダーの中にありません
+workspace-list-separator = { "、" }
+workspace-quoted-name = 「{ $name }」
+
+## File tree and sidebar
+
+workspace-tree-expand-limit = フォルダーが多すぎるため、最初の { $count } 個だけを展開しました。
+workspace-tree-folder-hidden = このフォルダーはファイルツリーに表示されません
+workspace-tree-invalid-name = 名前が正しくありません
+workspace-tree-name-taken = この名前の項目がすでにあります
+workspace-tree-cannot-rename = この項目の名前は変更できません
+workspace-tree-cannot-move = この項目は移動できません
+workspace-tree-move-into-itself = 項目をその中に移動することはできません
+workspace-tree-move-across-disks = 移動先が別のディスクかファイルシステムにあります。そこにコピーしてから、元の項目を削除してください。
+workspace-tree-name-taken-in = 「{ $folder }」に、この名前の項目がすでにあります
+workspace-tree-target-outside = 移動先が現在のフォルダーの中にありません
+workspace-tree-copy-into-itself = 項目をその中にコピーすることはできません
+workspace-tree-cannot-copy = この項目はコピーできません
+workspace-tree-tool-new-file = 新しいファイル
+workspace-tree-tool-new-folder = 新しいフォルダー
+workspace-tree-tool-refresh = 更新
+workspace-reloaded-from-disk = ディスクから読み込み直しました
+workspace-tree-tool-collapse-all = すべてのフォルダーを折りたたむ
+workspace-tree-tool-locate = 開いているファイルを表示
+workspace-sidebar-files = ファイル
+workspace-sidebar-search = 検索
+workspace-outline-title = アウトライン
+workspace-outline-show = アウトラインを表示
+workspace-open-editors = 開いているファイル
+workspace-aux-move-bottom = ターミナルの場所に移動
+workspace-aux-move-right = 右のパネルに移動
+workspace-aux-show-bottom = ターミナルを表示
+workspace-aux-hide-bottom = ターミナルを隠す
+workspace-aux-show-right = 右のパネルを表示
+workspace-aux-hide-right = 右のパネルを隠す
+workspace-outline-move-sidebar = ファイルツリーの下に戻す
+workspace-outline-tool-expand-all = すべて展開
+workspace-outline-tool-collapse-all = すべて折りたたむ
+workspace-outline-off = アウトラインは設定でオフになっています
+workspace-outline-no-file = ファイルを開くとアウトラインが表示されます
+workspace-outline-unsupported = 現在のタブにアウトラインはありません
+workspace-outline-too-large = ファイルが大きすぎるため、アウトラインを表示できません
+workspace-outline-reading = 目次を読み込んでいます…
+workspace-outline-no-bookmarks = この PDF にしおりはありません
+workspace-outline-no-contents = この書籍に目次はありません
+workspace-outline-no-symbols = このファイルにシンボルは見つかりません
+workspace-sidebar-commit = コミット
+workspace-sidebar-no-folder = 開いているフォルダーなし
+workspace-tree-open-hint-key = { $key } でファイルやフォルダーを開く
+workspace-tree-open-hint = ファイルやフォルダーを開く
+workspace-tree-open-folder-hint-key = { $key } でフォルダーを開く
+workspace-tree-open-folder-hint = フォルダーを開く
+workspace-tree-empty = このフォルダーは空です
+workspace-tree-empty-hint = ここをダブルクリックするとファイルを作成できます
+workspace-tree-filter-placeholder = 名前で絞り込む
+workspace-tree-filter = ツリーを名前で絞り込む
+workspace-tree-filter-capped = 一致が多すぎるため、最初の { $count } 件のフォルダーだけを開きました
+workspace-tree-visual = ビジュアル選択
+workspace-tree-no-match = 一致するファイルはありません
+workspace-tree-no-match-hint = 無視されているファイルは、展開したフォルダーの中だけを検索します
+workspace-tree-rename-placeholder = 新しい名前
+workspace-tree-create-placeholder = 名前（/ でサブフォルダーも作成）
+workspace-tree-copy-failed = 「{ $name }」をコピーできませんでした: { $error }
+workspace-tree-copying-file = 「{ $name }」をコピーしています… { $done } / { $total }
+workspace-tree-copying-folder = 「{ $name }」をコピーしています… { $done } 完了
+workspace-tree-copy-canceled = コピーをキャンセルしました
+workspace-download-done-one = 「{ $name }」をダウンロードしました
+workspace-download-done-many = { $count } 項目をダウンロードしました
+workspace-download-failed = 「{ $name }」をダウンロードできませんでした: { $error }
+workspace-download-skipped = { $downloaded }。ダウンロードできない { $count } 項目はスキップしました: { $paths }
+workspace-download-failed-skipped = { $failed }。エラーの前にスキップしたもの: { $paths }
+workspace-download-skipped-item = { $name }（{ $reason }）
+workspace-download-skipped-more = { $paths }、ほか { $rest } 項目
+workspace-download-file = 「{ $name }」をダウンロードしています… { $done } / { $total }
+workspace-download-folder = 「{ $name }」をダウンロードしています… { $done } 完了
+workspace-download-canceled = ダウンロードをキャンセルしました
+workspace-tree-move-confirm-one = 「{ $name }」を「{ $folder }」に移動しますか？
+workspace-tree-move-confirm-many = { $count } 項目を「{ $folder }」に移動しますか？
+workspace-tree-move = 移動
+workspace-tree-dont-ask = 次回から確認しない
+workspace-tree-move-failed = 「{ $name }」を移動できませんでした: { $error }
+workspace-tree-drag-items = { $count } 項目
+workspace-tree-drag-copy = { $name } をコピー
+
+## Open folder
+
+workspace-open-folder-where = 「{ $name }」をどこで開きますか？
+workspace-open-folder-where-detail = このウィンドウで開くと、「{ $current }」と、そのタブやターミナルが閉じます。
+workspace-open-folder-this-window = このウィンドウ
+workspace-open-folder-new-window = 新しいウィンドウ
+workspace-open-folder-attach = このプロジェクトに追加
+workspace-move-untitled = 無題の文書 { $count } 個を「{ $name }」に移動しますか？
+workspace-move-untitled-detail = 移動しない場合、「{ $name }」は新しいウィンドウで開き、無題の文書はこのウィンドウに残ります。
+workspace-move-untitled-move = 移動
+
+## Start page
+
+workspace-start-settings = 設定
+workspace-start-new-file = 新しいファイル
+workspace-start-open = ファイルまたはフォルダーを開く
+workspace-start-open-file = ファイルを開く
+workspace-start-open-folder = フォルダーを開く
+workspace-start-clone = リポジトリをクローン
+workspace-start-version = バージョン { $version }
+workspace-start-module-remote = SSH リモート
+workspace-start-theme = テーマ
+workspace-start-setup-intro = あなたの作業場所を、ここから整えましょう。
+workspace-start-setup-done = 完了
+workspace-start-setup-next = 続ける
+workspace-start-setup-back = 戻る
+workspace-start-keymap-title = ショートカット
+workspace-start-keymap-intro = キーの割り当てを選ぶか、ほかのエディターのショートカットを読み込んでください
+workspace-start-keymap-import = このコンピューターのエディターから読み込む
+workspace-start-keymap-default = 既定
+workspace-start-section-start = 開始
+workspace-start-section-recent = 最近使った項目
+
+## Global search
+
+workspace-search-placeholder = 検索
+workspace-search-replace-placeholder = 置換
+workspace-search-include = 対象
+workspace-search-include-example = 例: src, *.rs
+workspace-search-exclude = 除外
+workspace-search-include-ignored = 無視されているファイルも検索（.gitignore などで除外されたもの）
+workspace-search-open-only = 開いているファイルだけを検索
+workspace-search-mask-apply = ファイルの絞り込みを適用
+workspace-search-mask-pause = ファイルの絞り込みを一時停止
+workspace-search-exclude-example = 例: *.min.js, docs
+workspace-search-searching = 検索しています…
+workspace-search-searching-scanned = { $files } ファイルを検索済み。続けています…
+workspace-search-stopped = 一致が見つかる前に検索を停止しました
+workspace-search-scope-project = プロジェクト内
+workspace-search-scope-directory = フォルダー
+workspace-search-scope-file = 現在のファイル
+workspace-search-scope-open = 開いているファイル
+workspace-search-dock-bottom = ターミナルの場所に表示
+workspace-search-dock-right = 右のパネルに表示
+workspace-search-dock-tab = 検索
+workspace-search-empty = 入力すると、フォルダー内を検索します
+workspace-search-no-folder = フォルダーを開くと、すべてのファイルを検索できます
+workspace-search-hint-select = 選択
+workspace-search-hint-open = 開く
+workspace-search-summary = { $files } ファイルに { $total }{ $more } 件
+workspace-search-summary-searching = { $files } ファイルに { $total }{ $more } 件。検索しています…
+workspace-search-no-results = 見つかりませんでした
+workspace-search-no-results-hint = 別のキーワードを試すか、一致の条件や絞り込みを変えてください
+workspace-search-no-results-hint-ignored = 別のキーワードや一致の条件を試してください。無視されているファイルは検索していません。「除外」の横でオンにできます。
+workspace-search-no-results-hint-open = 別のキーワードや一致の条件を試してください。開いているファイルだけを検索しています。「対象」の横でオフにできます。
+workspace-search-no-results-hint-no-folder = 別のキーワードや一致の条件を試してください。フォルダーを開いていないため、開いているファイルだけを検索しています。
+workspace-search-remote-failed = リモートホストでの検索が最後まで終わりませんでした
+workspace-search-remote-failed-hint = 結果は一部だけです。もう一度検索してください
+workspace-search-not-utf8 = UTF-8 ではないため置換できません
+workspace-search-tool-refresh = もう一度検索
+workspace-search-tool-stop = 検索を停止
+workspace-search-tool-clear = 検索結果を消去
+workspace-search-tool-open-in-editor = 結果をエディターで開く
+workspace-search-tool-copy-all = 一致した行をすべてコピー
+workspace-search-editor-title = 検索: { $query }
+workspace-search-tool-open-dialog = ダイアログで開く
+workspace-search-tool-expand-all = すべて展開
+workspace-search-tool-collapse-all = すべて折りたたむ
+workspace-search-hide-filters = 絞り込みを隠す
+workspace-search-filter-files = ファイルを絞り込む
+workspace-search-row-replace-all = すべて置換
+workspace-search-row-replace = 置換
+workspace-search-row-dismiss = 結果から外す
+workspace-search-regex-error = 正規表現が正しくありません: { $error }
+workspace-search-include-error = 対象のパターンが正しくありません: { $error }
+workspace-search-exclude-error = 除外のパターンが正しくありません: { $error }
+workspace-search-line-copied = 行をコピーしました
+
+## Global replace
+
+workspace-replace-all-busy = 前の「すべて置換」がまだ終わっていません。後でもう一度試してください
+workspace-replace-all-searching = 検索がまだ終わっていません。後でもう一度すべて置換してください
+workspace-replace-all-too-many = 結果が { $max } 件を超えています。検索を絞り込んでから、すべて置換してください
+workspace-replace-all-remote-failed = リモートホストでの検索が最後まで終わらず、結果がそろっていないため、すべて置換できません
+workspace-replace-all-nothing = 置換する結果がありません
+workspace-replace-all-confirm-delete = { $files } ファイルの { $total } 件を削除しますか？
+workspace-replace-all-confirm = { $files } ファイルの { $total } 件を「{ $replacement }」に置換しますか？
+workspace-replace-all-button = 置換
+workspace-replace-all-warning = 開いていないファイルは直接書き換えられ、元に戻せません。
+workspace-replace-all-changed = 検索結果が変わりました。もう一度すべて置換してください
+workspace-replace-all-done = { $files } ファイルの { $count } か所を置換しました
+workspace-replace-all-unsaved = （{ $opened } ファイルは開いていて未保存）
+workspace-replace-all-stale = 。{ $stale } ファイルは検索後に変わったため、置換しませんでした
+workspace-replace-all-failed = 。{ $count } ファイルは置換できませんでした（{ $error }）
+workspace-replace-stale = 検索後にファイルが変わり、一致しなくなりました。もう一度検索してください
+workspace-replace-failed = 置換できませんでした: { $error }
+workspace-replace-failed-file = { $name }: { $error }
+
+## Find bar and prompt bar
+
+workspace-find-regex-invalid = 正規表現が正しくありません
+workspace-find-searching = 検索しています…
+workspace-find-no-results = 見つかりません
+workspace-find-count = { $count }{ $more } 件
+workspace-find-placeholder = 検索
+workspace-find-replace-placeholder = 置換
+workspace-find-toggle-replace = 置換の表示を切り替え
+workspace-find-history = 検索履歴（↑↓）
+workspace-find-history-empty = 検索履歴はありません
+workspace-find-history-clear = 検索履歴を消去
+workspace-find-match-case = 大文字と小文字を区別
+workspace-find-whole-word = 単語単位で検索
+workspace-find-use-regex = 正規表現を使う
+workspace-find-previous = 前の一致
+workspace-find-next = 次の一致
+workspace-find-filter-lines = 一致する行だけを表示
+workspace-find-close = 閉じる
+workspace-find-replace = 置換
+workspace-find-replace-all = すべて置換
+workspace-goto-title = 行に移動
+workspace-goto-placeholder = 行:列
+workspace-goto-total = { $count } 行
+workspace-stash-title = 変更をスタッシュ
+workspace-stash-placeholder = メッセージ（省略可）
+workspace-stash-hint = 追跡していないファイルも含みます · { common-key-enter } スタッシュ
+workspace-picker-remote-hosts-placeholder = ホストを選ぶか、ユーザー@ホスト または ホスト:フォルダー を入力
+workspace-picker-remote-containers-placeholder = コンテナーを名前やイメージで絞り込む…
+workspace-picker-remote-terminal-placeholder = ホストを選ぶか、ユーザー@ホスト を入力
+workspace-picker-remote-folders-placeholder = 入力してフォルダーを絞り込む。/ で中に入る。パスも入力できます
+workspace-picker-remote-connected = 接続済み
+workspace-picker-remote-connect = { $host } に接続
+workspace-picker-remote-open-here = このフォルダーを開く
+workspace-picker-remote-hint-open = { common-key-enter } 開く
+workspace-picker-remote-add-here = このフォルダーを追加
+workspace-picker-remote-hint-add = { common-key-enter } 追加
+workspace-picker-remote-hint-enter = { $platform ->
+    [macos] ⇥ フォルダーに入る · ⌘↩ 開く
+   *[other] Tab フォルダーに入る · Ctrl+Enter 開く
+}
+workspace-picker-remote-hint-enter-add = { $platform ->
+    [macos] ⇥ フォルダーに入る · ⌘↩ 追加
+   *[other] Tab フォルダーに入る · Ctrl+Enter 追加
+}
+workspace-picker-remote-select-here = このフォルダーを選択
+workspace-picker-remote-hint-select = { common-key-enter } 選択
+workspace-picker-remote-hint-enter-select = { $platform ->
+    [macos] ⇥ フォルダーに入る · ⌘↩ 選択
+   *[other] Tab フォルダーに入る · Ctrl+Enter 選択
+}
+workspace-picker-remote-hint-edit = { $platform ->
+    [macos] ↩ 接続 · ⇥ 編集
+   *[other] Enter 接続 · Tab 編集
+}
+workspace-picker-remote-config = SSH の設定ファイルを編集…
+workspace-picker-remote-local = ローカルのフォルダーを開く…
+workspace-remote-config-failed = SSH の設定ファイルを作成できませんでした: { $error }
+workspace-picker-remote-loading = 読み込んでいます…
+workspace-picker-remote-failed = 読み取れませんでした: { $error }
+workspace-picker-remote-no-folders = 一致するフォルダーはありません
+workspace-picker-remote-no-hosts = ホストがまだありません。ユーザー@ホスト を入力して接続するか、~/.ssh/config にホストを追加してください
+workspace-picker-remote-invalid-host = 一致するホストがなく、入力した文字はホスト名としても使えません
+workspace-remote-dialog-title = SSH ホストに接続
+workspace-remote-dialog-host = ホスト
+workspace-remote-dialog-host-placeholder = ユーザー@ホスト
+workspace-remote-dialog-port = ポート
+workspace-remote-dialog-key = 鍵ファイル
+workspace-remote-dialog-key-placeholder = 省略可。省略すると SSH の設定、エージェント、パスワードを使います
+workspace-remote-dialog-key-choose = 鍵ファイルを選択
+workspace-remote-dialog-missing-key = 鍵ファイルが見つかりません
+workspace-remote-dialog-connect = 接続
+workspace-remote-dialog-connecting = 接続しています…
+workspace-remote-dialog-preparing = サーバーを準備しています…
+workspace-remote-dialog-downloading = サーバーをダウンロードしています（{ $percent }%）…
+workspace-remote-dialog-installing = サーバーをインストールしています…
+workspace-remote-dialog-starting = サーバーを起動しています…
+workspace-remote-dialog-invalid-host = ホスト名が正しくありません
+workspace-remote-dialog-invalid-port = ポートが正しくありません
+workspace-remote-connection-failed = SSH で接続できませんでした
+workspace-remote-key-permissions = 鍵ファイルをほかの人も読めるため、SSH が鍵を使いませんでした。
+workspace-remote-publickey-failed = 公開鍵が拒否されました。ユーザー名と鍵を確認してください。
+workspace-remote-auth-failed = SSH の認証に失敗しました。
+workspace-remote-host-key-changed = ホストの鍵が変わっています。先に、ホストが本物か確認してください。
+workspace-remote-host-key-failed = ホストの鍵を確認できませんでした。
+workspace-picker-remote-new = 新しいホスト…
+workspace-picker-remote-containers = Docker コンテナー…
+workspace-picker-remote-containers-on = { $host } のコンテナー…
+workspace-picker-remote-no-containers = 動いているコンテナーはありません
+workspace-picker-remote-no-matching-containers = 一致するコンテナーはありません
+workspace-remote-menu = SSH ホストに接続…
+workspace-remote-submenu = SSH ホストに接続
+workspace-remote-other = ほかのホスト…
+workspace-remote-disconnect = SSH ホストから切断
+workspace-start-remote = SSH ホストに接続
+workspace-remote-status-connected = SSH: { $host }
+workspace-remote-status-lost = SSH: { $host }（切断）
+workspace-remote-status-stalled = SSH: { $host }（応答なし）
+workspace-remote-container-connected = Docker: { $host }
+workspace-remote-container-lost = Docker: { $host }（切断）
+workspace-remote-container-stalled = Docker: { $host }（応答なし）
+workspace-remote-wsl-connected = WSL: { $distro }
+workspace-remote-wsl-lost = WSL: { $distro }（切断）
+workspace-remote-wsl-stalled = WSL: { $distro }（応答なし）
+workspace-port-forward = ポートを転送…
+workspace-port-open = ブラウザーで開く
+workspace-port-copy = ローカルのアドレスをコピー
+workspace-port-stop = 転送を停止
+workspace-port-retry = もう一度転送
+workspace-port-forget = 記憶しない
+workspace-port-entry-manual = { $remote } → { $local }（手動）
+workspace-port-entry-link = { $remote } → { $local }（ターミナルのリンク）
+workspace-port-entry-failed = { $remote }（転送していません）
+workspace-port-dialog-title = ポートを転送
+workspace-port-dialog-host = ホスト
+workspace-port-dialog-remote = リモートのポート
+workspace-port-dialog-remote-placeholder = 5432 または db.internal:5432
+workspace-port-dialog-local = ローカルのポート
+workspace-port-dialog-local-placeholder = 省略可。空いていればリモートと同じポート
+workspace-port-dialog-forward = 転送
+workspace-port-dialog-invalid-remote = ポートかホストが正しくありません
+workspace-port-dialog-invalid-local = ポートが正しくありません
+workspace-port-local-busy = ローカルのポート { $local } は使用中です
+workspace-port-forwarded = { $host } の { $remote } を { $local } に転送しました
+workspace-port-stopped = { $remote } の転送を停止しました
+workspace-port-forgotten = { $host } の { $remote } を記憶から消しました
+workspace-remote-connecting = { $host } に接続しています…
+workspace-remote-preparing = { $host } のサーバーを準備しています…
+workspace-remote-downloading = { $host } のサーバーをダウンロードしています（{ $percent }%）…
+workspace-remote-installing = { $host } にサーバープログラムをインストールしています…
+workspace-remote-starting = { $host } のサーバープログラムを起動しています…
+workspace-remote-canceled = 接続をキャンセルしました
+workspace-remote-failed = { $host } に接続できませんでした: { $error }
+workspace-remote-not-project = 「{ $name }」はフォルダーでもプロジェクトファイルでもありません
+workspace-remote-no-server = インストールされた Ori に、リモート用のサーバープログラムが入っていません。Ori を入れ直してください
+workspace-remote-server-offline =
+    リモートサーバーをダウンロードできませんでした: { $reason }
+    URL: { $url }
+    手動でインストールする場合: 上のファイルをダウンロードし、「読み込む…」で選んでください。または、名前を { $name } に変えて { $dir } に置いてください。
+workspace-remote-download-notice = リモートサーバーをダウンロードできませんでした: { $reason }
+workspace-remote-error-proxy = プロキシに接続できません
+workspace-remote-error-proxy-auth = プロキシの認証に失敗しました
+workspace-remote-error-timeout = ダウンロードがタイムアウトしました
+workspace-remote-error-network = ダウンロードサーバーに接続できません
+workspace-remote-error-certificate = TLS 証明書を確認できませんでした
+workspace-remote-error-not-found = サーバーのパッケージが見つかりません（HTTP 404）
+workspace-remote-error-rate-limited = ダウンロードの回数が制限されています（HTTP 403/429）
+workspace-remote-error-checksum = SHA-256 が一致しませんでした
+workspace-remote-import-action = 読み込む…
+workspace-remote-import-choose = リモートサーバーのファイルを選択
+workspace-remote-import-ok = { $system } のリモートサーバーを読み込みました。接続し直しています…
+workspace-remote-import-mismatch = ファイルが { $system } のリモートサーバーと合いません（版と CPU の種類を確認してください）
+workspace-remote-import-read-failed = ファイルを読み取れませんでした: { $error }
+workspace-remote-import-write-failed = キャッシュに保存できませんでした: { $error }
+workspace-remote-unsupported-system = ホストのシステム（{ $system }）には対応していません
+workspace-remote-install-timed-out = サーバープログラムのインストールがタイムアウトしました
+workspace-remote-download-failed = サーバーをダウンロードできませんでした: { $error }
+workspace-remote-disabled = 開けませんでした。SSH リモートモジュールがオフになっています
+workspace-remote-lost = { $host } との接続が切れました
+workspace-remote-error-lost = リモートホストとの接続が切れました
+workspace-remote-error-not-connected = リモートホストに接続していません
+workspace-remote-reconnecting = { $host } との接続が切れました。接続し直しています…
+workspace-notice-reconnect = 接続し直す
+workspace-notice-cancel = キャンセル
+workspace-notice-release-notes = リリースノートを見る
+workspace-release-notes-title = リリースノート
+workspace-release-notes-missing = { $version } のリリースノートはまだありません。以前の版のものを下に表示します。
+workspace-release-notes-updated = Ori を { $version } に更新しました
+workspace-rename-branch-title = ブランチの名前を変更
+workspace-rename-branch-placeholder = ブランチ名
+workspace-rename-branch-hint = { common-key-enter } 名前を変更
+
+## Quick open
+
+workspace-picker-languages = { $count } 言語
+workspace-picker-wsl = ディストリビューション { $count } 個
+workspace-picker-notices = 通知 { $count } 件
+workspace-picker-commands = コマンド { $count } 個
+workspace-picker-symbols = シンボル { $count } 個
+workspace-picker-files-matched = { $matched } / { $total } ファイル
+workspace-picker-files = { $count } ファイル
+workspace-picker-placeholder = ファイルを名前で検索…
+workspace-picker-recent-files = 最近使ったファイル { $count } 個
+workspace-picker-recent-files-placeholder = 最近使ったファイルを絞り込む…
+workspace-picker-no-folder = ファイルのフルパスを入力して開く。> でコマンド
+workspace-picker-indexing = ファイルの一覧を作成しています…
+workspace-restoring-tabs = タブを復元しています…
+workspace-picker-goto-line-column = { $line } 行 { $column } 列に移動
+workspace-picker-goto-line = { $line } 行目に移動
+workspace-picker-goto-last-line = 末尾から { $line } 行目に移動
+workspace-picker-goto-range = { $start } から { $end } まで選択
+workspace-picker-goto-hint = 行番号を入力。列や範囲も指定できます
+workspace-picker-place-line = { $line } 行目
+workspace-picker-place-line-column = { $line } 行 { $column } 列
+workspace-picker-folder-empty = このフォルダーにファイルはありません
+workspace-picker-unlisted = リモートホストのファイル一覧を取得できませんでした。このパネルを開き直すと、もう一度試します
+workspace-picker-no-matching-files = 一致するファイルはありません。無視されているファイルは、このウィンドウで一度開くと一覧に出ます。
+workspace-picker-no-recent-files = 最近開いたファイルはありません
+workspace-picker-no-matching-recent-files = 最近使ったファイルに一致するものはありません
+workspace-picker-recently-opened = 最近開いた項目
+workspace-picker-no-matching-commands = 一致するコマンドはありません
+workspace-picker-no-matching-languages = 一致する言語はありません
+workspace-picker-no-matching-wsl = 一致する WSL ディストリビューションはありません
+workspace-picker-no-notices = 通知はまだありません
+workspace-picker-no-matching-notices = 一致する通知はありません
+workspace-picker-recently-used = 最近使った項目
+workspace-picker-symbols-too-large = ファイルが大きすぎるため、シンボルを一覧にできません
+workspace-picker-no-symbols = このファイルにシンボルは見つかりません
+workspace-picker-no-matching-symbols = 一致するシンボルはありません
+workspace-picker-no-workspace-symbols = 動いている言語サーバーに、ワークスペース全体のシンボルを検索できるものがありません
+workspace-picker-folders-placeholder = 名前かパスで検索…
+workspace-picker-languages-placeholder = 言語を選択…
+workspace-project-icon-title = プロジェクトのアイコンを変更
+workspace-project-icon-choose-file = 画像を選択…
+workspace-picker-wsl-placeholder = WSL ディストリビューションを選択…
+workspace-picker-notices-placeholder = 通知を絞り込む…
+workspace-picker-folders-new-window = { $platform ->
+    [macos] ⌥↩
+   *[other] Alt+Enter
+} 新しいウィンドウで開く
+workspace-picker-no-recent-folders = 最近開いたフォルダーやファイルはありません
+workspace-picker-no-matching-folders = 一致するフォルダーやファイルはありません
+workspace-conflict-modified = 「{ $name }」がほかのアプリで変更されました
+
+## Tooltips
+
+workspace-tip-continue-rebase = リベースを続行
+workspace-tip-finish-operation = { $operation }を完了
+workspace-tip-amend = 直前のコミットを修正
+workspace-tip-commit-to = { $branch } にコミット
+workspace-tip-commit-push-to = コミットして { $branch } をプッシュ
+workspace-tip-commit = コミット
+workspace-tip-open-file = ファイルを開く
+workspace-tip-revert-change = 変更を元に戻す
+workspace-tip-commit-menu = コミットのその他のオプション
+workspace-tip-git-log = Git ログ
+workspace-tip-git-refresh = 更新
+workspace-tip-more-actions = その他の操作
+workspace-tip-more-buttons = その他のボタン
+workspace-tip-file-details = { $size } · { $time } に変更
+workspace-tip-missed-notices = 見逃した通知
+workspace-tip-notices = 最近の通知
+workspace-tip-show-as-tree = ツリーで表示
+workspace-tip-show-as-list = リストで表示
+workspace-tip-previous-conflict = 前の競合
+workspace-tip-next-conflict = 次の競合
+workspace-tip-worktree-of = 「{ $name }」のワークツリー · { $path }
+workspace-tip-previous-change = 前の変更
+workspace-tip-next-change = 次の変更
+workspace-tip-previous-file = 前のファイル
+workspace-tip-next-file = 次のファイル
+workspace-tip-diff-inline = 行内の表示に切り替え
+workspace-tip-diff-side-by-side = 左右に並べた表示に切り替え
+workspace-tip-open-diff = 差分ビューで開く
+workspace-tip-close-esc = 閉じる（Esc）
+workspace-tip-revert-to-left = 変更を元に戻す（左側の内容にする）
+workspace-tip-include-change = この変更をコミットに含める
+workspace-tip-include-line = この行をコミットに含める
+workspace-tip-expand-unchanged = 変更のない部分をすべて展開
+workspace-tip-collapse-unchanged = 変更のない部分を折りたたむ
+workspace-tip-close-tab = 閉じる
+workspace-tip-unpin-tab = 固定を解除
+workspace-tip-all-tabs = すべてのタブを表示
+workspace-tip-commit-changes = コミット · 変更 { $count } 件
+workspace-tip-log-go-to = { $commit } { $subject } に移動
+workspace-tip-log-target-not-loaded = 移動先のコミットはまだ読み込まれていません
+
+## Status bar
+
+workspace-status-spaces = スペース: { $size }
+workspace-status-update = 更新
+workspace-status-update-restart = 再起動
+workspace-status-update-retry = 再試行
+workspace-status-update-pacman = Winc を更新するには sudo pacman -Syu を実行してください
+workspace-status-update-scoop = Winc を更新するには scoop update winc を実行してください
+workspace-status-not-shown = 表示できないもの: { $features }
+workspace-status-position-selected = { $position }（{ $count } 文字を選択）
+workspace-status-position-lines = { $position }（{ $lines } 行、{ $count } 文字を選択）
+workspace-status-words = { $count } 語
+workspace-status-words-selected = { $selected } / { $count } 語
+workspace-status-selections = { $count } か所を選択
+workspace-status-selections-chars = { $count } か所を選択（{ $chars } 文字）
+workspace-status-readonly = 読み取り専用
+workspace-status-large-file = 大きなファイル
+workspace-status-branch-running = { $task }…
+workspace-status-branch-operation = { $operation }の途中
+workspace-status-formatting = 整形しています…
+workspace-status-fixing = 修正しています…
+workspace-status-organizing-imports = import を整理しています…
+workspace-status-vim-insert = 挿入
+workspace-status-vim-visual = ビジュアル
+workspace-status-vim-visual-line = ビジュアル（行）
+workspace-status-vim-visual-block = ビジュアル（矩形）
+workspace-status-vim-replace = 置換
+workspace-status-vim-recording = 記録中 @{ $name }
+workspace-status-vim-confirm = { $text } に置換しますか？ (y/n/a/q/l)
+workspace-picker-vim-registers = レジスター: { common-key-enter } で貼り付け
+workspace-picker-vim-marks = マーク: { common-key-enter } で移動
+workspace-picker-vim-buffers = 文書: { common-key-enter } で切り替え
+workspace-picker-vim-empty = 一致する項目はありません
+workspace-reopen-discard = 変更を破棄して開き直す
+workspace-reopen-confirm = 変更を破棄して、別の文字コードで開き直しますか？
+workspace-reopen-confirm-detail = 保存していない変更はすべて失われます。
+workspace-reopen-dirty = 保存していない変更があります。保存するか元に戻してから、開き直してください
+workspace-reopen-failed = 開き直せませんでした: { $error }
+workspace-reopen-lossy = 一部の内容を { $encoding } として読み取れなかったため、読み取り専用で開きました
+workspace-indent-detected = 内容からインデントを判定しました: { $indent }
+
+## Breadcrumbs
+
+workspace-breadcrumb-read-failed = 読み取れませんでした: { $error }
+workspace-breadcrumb-empty = 空のフォルダー
+workspace-breadcrumb-more = ほかに { $count } 項目
+workspace-key-path-copied = { $path } をコピーしました
+workspace-key-path-none = カーソルが JSON、YAML、TOML のキーの中にありません
+
+## Compare files
+
+workspace-compare-read-failed = 「{ $name }」を読み取れませんでした: { $error }
+workspace-compare-too-large = 「{ $name }」は大きすぎて比較できません
+workspace-compare-binary = 「{ $name }」はバイナリファイルのため比較できません
+workspace-compare-identical = 「{ $left }」と「{ $right }」は同じ内容です
+
+## Opening and saving files
+
+workspace-open-default-app-failed = 既定のアプリで開けませんでした: { $error }
+workspace-reveal-failed = 「{ $action }」に失敗しました: { $error }
+workspace-add-folder-none = 先にフォルダーを開いてください
+workspace-add-folder-overlaps = そのフォルダーはすでにプロジェクトにあるか、プロジェクトのフォルダーを含んでいます
+workspace-folder-open-elsewhere = 「{ $name }」はすでに別のウィンドウで開いています
+workspace-exclude-invalid = 除外するファイルのパターンに、正しくないものがあります: { $patterns }
+workspace-add-folder-failed = 「{ $name }」を追加できませんでした: { $error }
+workspace-add-folder-skipped = 次のフォルダーは見つからないため、復元しませんでした: { $names }
+workspace-project-saved = プロジェクト「{ $name }」を保存しました
+workspace-project-files = プロジェクトファイル
+workspace-project-icon-images = 画像ファイル
+workspace-project-icon-change-failed = プロジェクトのアイコンを変更できませんでした: { $error }
+workspace-project-unsaved = 未保存
+workspace-recent-project-tag = プロジェクト
+workspace-recent-project = { $name }（プロジェクト）
+workspace-project-file-opened = 「{ $name }」はプロジェクトファイルです
+workspace-notice-open-project = プロジェクトを開く
+workspace-notice-trust-repository = リポジトリを信頼…
+workspace-title-unsaved = { $name }（未保存）
+workspace-project-read-failed = プロジェクト「{ $name }」を開けませんでした: { $error }
+workspace-project-invalid = 「{ $name }」は正しいプロジェクトファイルではありません
+workspace-project-write-failed = プロジェクトファイル「{ $name }」を更新できませんでした: { $error }
+workspace-group-rename-title = プロジェクト名を変更
+workspace-group-rename-label = 名前
+workspace-group-rename-placeholder = 空にすると元の名前を使います
+workspace-group-rename-button = 名前を変更
+workspace-group-count = { $name } +{ $count }
+workspace-drop-folder-ask = 「{ $name }」をフォルダーとして追加しますか？ それとも開きますか？
+workspace-drop-folder-ask-copy = 「{ $name }」をフォルダーとして追加しますか？ それとも「{ $folder }」にコピーしますか？
+workspace-drop-folder-ask-detail = 追加すると、現在のフォルダーと並んでプロジェクトに入ります。開くと、現在のプロジェクトと置き換わります。
+workspace-drop-folder-add = 追加
+workspace-drop-folder-open = 開く
+workspace-drop-folder-copy = コピー
+workspace-drop-folder-copy-detail = 追加すると、現在のフォルダーと並んでプロジェクトに入ります。ディスク上のファイルは変わりません。
+workspace-remote-local-only = リモートホストのファイルは、このコンピューターのプログラムでは開けません
+workspace-remote-reveal-unmapped = リモートのファイルをここで表示するには、マウント先のローカルフォルダーを設定ファイルの remote.localFolders に追加してください
+workspace-remote-terminal = リモートホストのフォルダーは、内蔵ターミナルでしか開けません。先に設定でターミナルを有効にしてください
+workspace-terminal-app-fallback = ターミナル
+workspace-open-app-failed = 「{ $app }」を開けませんでした: { $error }
+workspace-deleted-on-disk-key = 「{ $name }」はディスクから削除されたため、自動保存しませんでした。{ $key } を押すと作り直せます
+workspace-watch-limit = 「{ $name }」はフォルダーが多すぎて、変更をすぐには検知できません。ウィンドウに戻ったときに更新します。検知するには fs.inotify.max_user_watches を増やしてください
+workspace-deleted-on-disk = 「{ $name }」はディスクから削除されたため、自動保存しませんでした。保存すると作り直せます
+workspace-save-as-dirty-elsewhere = 「{ $name }」として保存できませんでした。別のタブに、そのファイルの保存していない変更があります
+workspace-save-conflict = 「{ $name }」を保存できませんでした。ほかのアプリがファイルを変更しています。先に、どちらの内容を残すか選んでください
+workspace-save-failed = 「{ $name }」を保存できませんでした: { $error }
+workspace-save-config-utf8 = ユーザー設定は UTF-8 で保存する必要があります。「文字コードを指定して保存」で UTF-8 を選んでください。
+workspace-save-config-private = ユーザー設定は、ほかの人が読めない形で保存する必要があります。フォルダーの書き込み権限を確認してください。
+workspace-save-admin = 管理者としてやり直す…
+workspace-save-admin-cancelled = 管理者としての保存をキャンセルしました
+workspace-save-admin-failed = 管理者としての書き込みに失敗しました
+workspace-save-admin-unavailable = 管理者の権限を求められません。認証用のプログラム（pkexec）がありません
+workspace-save-admin-prompt = Ori が「{ $name }」を管理者として保存しようとしています。
+workspace-saved = { $name } を保存しました
+workspace-move-already-open = 移動先のウィンドウですでに { $names } が開いているため、これらのタブは移動しませんでした。
+workspace-move-saving-one = 「{ $name }」は保存中のため、移動しませんでした
+workspace-move-saving-many = { $count } ファイルは保存中のため、移動しませんでした
+workspace-drop-to-open = ファイルやフォルダーをウィンドウにドラッグすると開きます
+workspace-picker-unavailable = ファイルを選ぶ画面を使えません。xdg-desktop-portal と、デスクトップに合ったバックエンド（xdg-desktop-portal-gtk など）をインストールするか、ファイルをウィンドウにドラッグして開いてください
+workspace-picker-failed = ファイルを選ぶ画面を開けませんでした: { $error }
+workspace-open-folder-failed = フォルダー「{ $name }」を開けませんでした: { $error }
+workspace-open-folder-unreadable = 「{ $name }」の中身を読み取れませんでした
+workspace-recent-missing = 「{ $path }」が見つからないため、最近使った項目から外しました
+workspace-folder-missing = 「{ $path }」が見つかりません
+workspace-jump-list-recent = 最近使ったフォルダー
+workspace-jump-list-recent-files = 最近使ったファイル
+workspace-reloaded = { $names } を読み込み直しました
+workspace-disk-conflicts = { $names } がディスク上で変わり、保存していない変更とぶつかっています。それぞれのタブで、どちらの内容を残すか選んでください
+
+## Closing
+
+workspace-close-save-one = 「{ $name }」への変更を保存しますか？
+workspace-close-save-detail = 保存しないと、変更は失われます。
+workspace-close-save = 保存
+workspace-close-more-files = …ほか { $count } ファイル
+workspace-close-save-many = 次の { $count } ファイルへの変更を保存しますか？
+workspace-close-save-all = すべて保存
+workspace-close-dont-save = 保存しない
+workspace-close-keep-untitled = 無題の文書を残す
+workspace-close-keep-detail = 「無題の文書を残す」を選ぶと、無題の文書はフォルダーを閉じた後も開いたままになります。
+workspace-reopen-tab-none = 開き直せるタブがありません
+
+## Notices and window
+
+workspace-notice-show-output = 出力を表示
+workspace-notice-install = インストール方法
+workspace-notice-open-settings = 設定を開く
+workspace-notices-copied = 通知の文をコピーしました
+workspace-notices-just-now = たった今
+workspace-notices-minutes-ago = { $count } 分前
+workspace-notices-hours-ago = { $count } 時間前
+workspace-format-output-title = 整形ツールの出力
+workspace-font-missing-key = 設定されたフォント { $fonts } を使えないため、既定のフォントを使います（{ $key } で設定を開きます）
+workspace-font-missing = 設定されたフォント { $fonts } を使えないため、既定のフォントを使います
+workspace-font-missing-item = { $key }「{ $name }」
+workspace-font-unusable = このフォントは使えません。別のフォントを選んでください
+workspace-stdin-title = 標準入力
+workspace-stdin-read-failed = 標準入力を読み取れませんでした: { $error }
+workspace-stdin-truncated = 標準入力の最初の { $size } MB だけを読み込みました
+workspace-backup-locked = このフォルダーは別の Ori のウィンドウでも開いています。このウィンドウの保存していない変更は、自動でバックアップされません
+workspace-backup-failed = 保存していない変更をバックアップできませんでした: { $error }
+workspace-recent-clear = 消去
+workspace-recent-clear-title = 最近使った項目を消去しますか？
+workspace-recent-clear-detail = 消えるのは、最近使ったコマンドを含む履歴だけです。ディスク上のファイルやフォルダーはそのまま残ります。
+workspace-recent-more = もっと見る…
+workspace-recent-remote = { $name }（{ $host }）
+workspace-picker-snippets = スニペット { $count } 個
+workspace-picker-snippets-placeholder = スニペットを検索
+workspace-picker-no-matching-snippets = 一致するスニペットはありません

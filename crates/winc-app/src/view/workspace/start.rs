@@ -661,7 +661,8 @@ fn draw_dropdown(
     let padding = 10.0 + 16.0 + SETTINGS_GLYPH_PAD;
     let room = (right - label_end - 8.0 - padding).max(0.0);
     let text = truncate_end(frame, text, app.fonts.ui, room);
-    let width = (padding + frame.measure(Font::ui(app.fonts.ui), &text)).round();
+    // 向上取整：四舍五入变窄时，`popup_value` 会把本来放得下的文字截短。
+    let width = (padding + frame.measure(Font::ui(app.fonts.ui), &text)).ceil();
     let control = Rect::new(
         right - width,
         (row.y + (row.h - DROPDOWN_H) / 2.0).round(),
