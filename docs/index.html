@@ -104,6 +104,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 footer img{width:230px}
 .made{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;text-decoration:none}
 
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;color:inherit;text-decoration:none}
+.back:hover{text-decoration:underline}
+.home{padding-top:8px}
+.home+.top{padding-top:4px}
 @media(max-width:760px){
   body{font-size:16px}
   .top nav{gap:18px;font-size:14px}
@@ -130,6 +134,7 @@ footer img{width:230px}
 </head>
 <body>
 <div class="hero" id="hero">
+  <div class="wrap home"><a class="back" href="https://nokonoko314.github.io/forma-nova/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Forma Nova のホームへ戻る</a></div>
   <header class="wrap top">
     <a class="logo" href="./"><img src="ori-icon.svg" alt="">Ori</a>
     <nav><a class="opt" href="#film">動画</a><a class="opt" href="#formats">対応形式</a><a class="opt" href="#light">軽さ</a><a href="#ask">質問</a><a href="#get">ダウンロード</a></nav>
@@ -255,6 +260,7 @@ footer img{width:230px}
 <footer><div class="wrap">
   <a class="made" href="https://nokonoko314.github.io/forma-nova/"><span>派生版の制作</span><img src="forma-nova.svg" alt="Forma Nova" width="578" height="150"></a>
   <a href="https://github.com/nokonoko314/Ori">GitHub</a>
+  <a class="back" href="https://nokonoko314.github.io/forma-nova/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Forma Nova のホームへ戻る</a>
 </div></footer>
 <script>
 const hero=document.getElementById('hero'),btns=[...document.querySelectorAll('.pick button')];
