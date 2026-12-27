@@ -445,6 +445,23 @@ fn answer(served: &Served, url: &str, reads_text: bool) -> (i32, &'static str, V
     }
 }
 
+/// `Range` 要求（`bytes=開始-終了`）が指す範囲。終わりは含まない。読めない書き方なら `None`。
+///
+/// 動画と音声は、これに答えないと再生位置を動かせない。
+fn requested_range(header: &str, len: usize) -> Option<std::ops::Range<usize>> {
+    let (start, end) = header.trim().strip_prefix("bytes=")?.split_once('-')?;
+    let range = if start.is_empty() {
+        len.saturating_sub(end.parse().ok()?)..len
+    } else {
+        let end = match end {
+            "" => len,
+            end => end.parse::<usize>().ok()?.saturating_add(1).min(len),
+        };
+        start.parse().ok()?..end
+    };
+    (range.start < range.end).then_some(range)
+}
+
 /// 部品の作成を始める。できあがると `shared` に入れて `wake` を呼ぶ。
 fn open(
     parent: isize,
@@ -556,15 +573,38 @@ fn prepare(
                     COREWEBVIEW2_WEB_RESOURCE_CONTEXT_MEDIA,
                 ]
                 .contains(&context);
-                let (status, kind, body) =
+                let (mut status, kind, mut body) =
                     answer(&state.served.borrow(), &take_pwstr(uri), reads_text);
-                let headers = format!(
-                    "Content-Type: {kind}\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff"
+                let mut headers = format!(
+                    "Content-Type: {kind}\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\nAccept-Ranges: bytes"
                 );
+                let mut range = PWSTR::null();
+                // `Range` がない要求ではエラーが返る。そのときは全体を渡す。
+                if status == 200
+                    && args
+                        .Request()?
+                        .Headers()?
+                        .GetHeader(&HSTRING::from("Range"), &mut range)
+                        .is_ok()
+                    && let Some(part) = requested_range(&take_pwstr(range), body.len())
+                {
+                    headers.push_str(&format!(
+                        "\r\nContent-Range: bytes {}-{}/{}",
+                        part.start,
+                        part.end - 1,
+                        body.len()
+                    ));
+                    body = body[part].to_vec();
+                    status = 206;
+                }
                 let response = environment.CreateWebResourceResponse(
                     SHCreateMemStream(Some(&body)).as_ref(),
                     status,
-                    &HSTRING::from(if status == 200 { "OK" } else { "Error" }),
+                    &HSTRING::from(match status {
+                        200 => "OK",
+                        206 => "Partial Content",
+                        _ => "Error",
+                    }),
                     &HSTRING::from(headers),
                 )?;
                 args.SetResponse(&response)
@@ -736,6 +776,24 @@ mod tests {
             answer(&served(dir.path(), false), &page_url("日本 語.html"), true);
         assert_eq!((status, kind), (200, "text/html; charset=utf-8"));
         assert_eq!(body, "<p>未保存</p>".as_bytes());
+    }
+
+    #[test]
+    fn media_ranges_are_read() {
+        assert_eq!(requested_range("bytes=0-", 10), Some(0..10));
+        assert_eq!(requested_range("bytes=4-6", 10), Some(4..7));
+        assert_eq!(requested_range("bytes=4-99", 10), Some(4..10));
+        assert_eq!(requested_range("bytes=-3", 10), Some(7..10));
+        for bad in [
+            "bytes=10-",
+            "bytes=6-4",
+            "bytes=-0",
+            "bytes=0-1,4-5",
+            "items=0-1",
+            "",
+        ] {
+            assert_eq!(requested_range(bad, 10), None, "{bad}");
+        }
     }
 
     #[test]
