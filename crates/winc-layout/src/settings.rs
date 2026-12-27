@@ -731,7 +731,7 @@ pub struct SettingsLayout {
     pub rows: Vec<SettingRow>,
     /// 插件列表页的顶部标签与左右分栏几何；非插件列表页时为 `None`。
     pub plugin_split: Option<PluginSplit>,
-    /// 「关于」页最下方版权与许可声明所在的行；其他页和搜索时为 `None`。
+    /// 「关于」页最下方声明所在的区域，共 [`LEGAL_LINES`] 行；其他页和搜索时为 `None`。
     pub footer: Option<Rect>,
     /// 内容的总高度（像素），用于计算最大滚动量。
     pub content_h: f32,
@@ -966,12 +966,13 @@ impl SettingsLayout {
             }
         }
 
-        // 「关于」页最下方：版权与许可声明，不可点击。
+        // 「关于」页最下方：版权、许可与修改声明，不可点击。
         let footer = (page == SettingsPage::About && !searching).then(|| {
             y += SETTINGS_FOOTER_GAP;
-            let line = Rect::new(x, y, group_w, SETTINGS_DESC_LINE);
-            y += SETTINGS_DESC_LINE;
-            line
+            let h = LEGAL_LINES as f32 * SETTINGS_DESC_LINE;
+            let area = Rect::new(x, y, group_w, h);
+            y += h;
+            area
         });
 
         SettingsLayout {

@@ -61,11 +61,19 @@ pub fn version_line() -> String {
     t!("settings-version-line", version = version_label())
 }
 
-/// 返回「关于」页最下方的版权与许可声明，许可证取自 `Cargo.toml` 的 `license`。
+/// 「关于」页最下方声明的行数，见 [`legal_lines`]。
+pub const LEGAL_LINES: usize = 3;
+
+/// 返回「关于」页最下方的各行声明：版权与许可（许可证取自 `Cargo.toml` 的 `license`）、
+/// 修改自哪个软件、由谁修改。
 ///
 /// 与「开源许可」一行的全文链接一起，构成交互界面应显示的法律声明（GPL 第 0 条）。
-pub fn legal_line() -> String {
-    t!("settings-legal", license = env!("CARGO_PKG_LICENSE"))
+pub fn legal_lines() -> [String; LEGAL_LINES] {
+    [
+        t!("settings-legal", license = env!("CARGO_PKG_LICENSE")),
+        t!("settings-modified-from").to_owned(),
+        t!("settings-modified-by").to_owned(),
+    ]
 }
 
 /// 返回「关于」页中链接的显示名（如「winc.si」）；不是链接时返回 `None`。

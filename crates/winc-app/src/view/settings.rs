@@ -358,14 +358,17 @@ fn draw_body(app: &mut App, frame: &mut Frame<'_>, layout: &SettingsLayout) -> O
         caret = caret.or(row_caret);
     }
 
-    // 「关于」页最下方的版权与许可声明：小号淡色，居中；放不下时在末尾截短。
-    if let Some(line) = layout.footer {
+    // 「关于」页最下方的版权、许可与修改声明：小号淡色，逐行居中；放不下时在末尾截短。
+    if let Some(area) = layout.footer {
         let size = app.fonts.ui_small;
-        let text = winc_layout::legal_line();
-        let text = ellipsize(frame, &text, size, line.w);
-        let w = frame.measure(Font::ui(size), &text);
-        let x = (line.x + (line.w - w) / 2.0).round();
-        ui_text_small(frame, app, x, line, &text, p.text_dim, body);
+        let mut line = Rect::new(area.x, area.y, area.w, SETTINGS_DESC_LINE);
+        for text in winc_layout::legal_lines() {
+            let text = ellipsize(frame, &text, size, line.w);
+            let w = frame.measure(Font::ui(size), &text);
+            let x = (line.x + (line.w - w) / 2.0).round();
+            ui_text_small(frame, app, x, line, &text, p.text_dim, body);
+            line.y += SETTINGS_DESC_LINE;
+        }
     }
 
     // 窗口太矮、内容放不下时，右侧有一条细滚动条，滚动时或鼠标移到右边缘时显示。
