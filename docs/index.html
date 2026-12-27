@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ori：Windowsのプレビューを、ひとつに。</title>
+<meta name="description" content="PDF、画像、Excel、HTMLなどを1つのアプリで見られる、Windows用の軽いエディターです。Wincの派生版。無料。">
+<meta property="og:title" content="Ori：Windowsのプレビューを、ひとつに。">
+<meta property="og:description" content="PDF、画像、Excel、HTMLなどを1つのアプリで見られる、Windows用の軽いエディターです。Wincの派生版。無料。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nokonoko314.github.io/Ori/">
+<meta property="og:image" content="https://nokonoko314.github.io/Ori/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nokonoko314.github.io/Ori/">
+<link rel="icon" href="ori-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;800&display=swap">
+<style>
+:root{--ink:#1d1d1f;--paper:#f5f5f7;--dark:#1f232b;--blue:#2751a5;--pdf:#8a4145;--image:#3f706b;--sheet:#46704f;--markdown:#5b5380;--side:clamp(20px,5vw,80px);--gap:clamp(80px,11vw,160px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.85 "Noto Sans JP","Yu Gothic UI","Hiragino Sans",sans-serif}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.2;word-break:auto-phrase;text-wrap:balance}
+h1{font-size:clamp(39px,6.6vw,104px)}
+h1 span{display:inline-block}
+p,li{text-wrap:pretty}
+h2{font-size:clamp(33px,5.6vw,84px)}
+a{color:inherit;text-underline-offset:4px}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.wrap{max-width:1440px;margin:auto;padding-inline:var(--side)}
+.dark{background:var(--dark);color:#fff}
+.band{padding-block:var(--gap)}
+.lead{max-width:34em;margin-top:24px}
+.small{font-size:14px;line-height:1.75}
+.btn{display:inline-block;padding:13px 26px;border:2px solid currentColor;border-radius:8px;font-weight:600;line-height:1.5;text-decoration:none}
+.btn:hover{text-decoration:underline}
+.btn.main{background:#fff;border-color:#fff;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.window{border-radius:12px;overflow:hidden;background:#fbfbfb}
+
+.hero{background:var(--now,var(--pdf));color:#fff;transition:background-color .35s;padding-bottom:var(--gap)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:20px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;text-decoration:none}
+.logo img{width:38px;height:38px}
+.top nav{display:flex;gap:28px;font-size:15px;font-weight:600}
+.top nav a{text-decoration:none;padding:8px 0}
+.top nav a:hover{text-decoration:underline}
+.hero h1{margin-top:clamp(32px,4.5vw,64px)}
+.say{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px;margin-top:28px}
+.say p{max-width:31em}
+.pick{display:flex;gap:10px;margin:clamp(36px,4.5vw,60px) 0 18px}
+.pick button{display:flex;align-items:center;gap:10px;padding:8px 20px 8px 10px;border:2px solid transparent;border-radius:10px;background:none;color:#fff;font-family:inherit;font-size:17px;font-weight:600;line-height:1.4;cursor:pointer}
+.pick img{width:44px;height:44px}
+.pick button:hover{border-color:#ffffff80}
+.pick [aria-pressed=true]{border-color:#fff}
+.stage{position:relative;aspect-ratio:16/9}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden}
+.stage img.on{opacity:1;visibility:visible}
+.hero .small{margin-top:16px}
+
+.film video{width:100%;height:auto;margin-top:clamp(32px,4vw,56px);border-radius:12px}
+.html .window{margin-top:clamp(32px,4vw,56px)}
+.html video{width:100%;height:auto}
+.html{padding-top:0}
+
+.types ul{list-style:none;display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(8px,2vw,32px);margin-top:clamp(36px,5vw,72px)}
+.types li img{width:100%;height:auto}
+
+.light{background:var(--blue);color:#fff}
+.nums{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:40px;margin:clamp(36px,5vw,72px) 0}
+.nums div{display:flex;flex-direction:column-reverse}
+.nums dt{font-size:clamp(17px,1.7vw,22px);font-weight:600}
+.nums dd{font-size:clamp(88px,18.5vw,290px);font-weight:800;letter-spacing:-.06em;line-height:1.1;white-space:nowrap}
+.nums span{font-size:.38em;letter-spacing:0;margin-left:.12em}
+.light .small{max-width:46em}
+
+.two{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,6vw,100px)}
+.two h2{font-size:clamp(30px,3.9vw,56px)}
+.two p+p{margin-top:16px}
+.two .btns{margin-top:28px}
+.ask{padding-top:0}
+details{border-top:1px solid #c9c9ce}
+details:last-child{border-bottom:1px solid #c9c9ce}
+summary{padding:18px 0;font-weight:600;cursor:pointer}
+details p{padding:0 0 22px 1.1em;max-width:38em}
+
+.get ol{margin:28px 0 32px;padding-left:1.4em;max-width:38em}
+.get li+li{margin-top:8px}
+footer{background:var(--dark);color:#fff;border-top:1px solid #ffffff30}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-block:44px}
+footer img{width:230px}
+.made{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;text-decoration:none}
+
+@media(max-width:760px){
+  body{font-size:16px}
+  .top nav{gap:18px;font-size:14px}
+  .top nav .opt{display:none}
+  .pick{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  .pick button{flex-direction:column;gap:4px;padding:8px 0;font-size:13px}
+  .stage{aspect-ratio:1}
+  .stage .left{object-position:left}
+  .html .window{margin-inline:calc(-1*var(--side));border-radius:0}
+  .types ul{grid-template-columns:repeat(4,1fr);gap:16px}
+  .nums,.two{grid-template-columns:minmax(0,1fr)}
+  .nums dd{font-size:32vw}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero{transition:none}}
+</style>
+</head>
+<body>
+<div class="hero" id="hero">
+  <header class="wrap top">
+    <a class="logo" href="./"><img src="ori-icon.svg" alt="">Ori</a>
+    <nav><a class="opt" href="#film">動画</a><a class="opt" href="#light">軽さ</a><a href="#ask">質問</a><a href="#get">ダウンロード</a></nav>
+  </header>
+  <div class="wrap">
+    <h1><span>Windowsの</span><span>プレビューを、</span><br><span>ひとつに。</span></h1>
+    <div class="say">
+      <p>Oriは、いろいろな種類のファイルを1つのアプリで見られる、Windows用の軽いエディターです。DEEIX AIの「Winc」の派生版です。</p>
+      <div class="btns"><a class="btn main" href="#get">Oriをダウンロード</a><a class="btn" href="#film">動画を見る</a></div>
+    </div>
+    <div class="pick" role="group" aria-label="見るファイルの種類">
+      <button type="button" data-k="pdf" aria-pressed="true"><img src="pdf.svg" alt="">PDF</button>
+      <button type="button" data-k="image" aria-pressed="false"><img src="image.svg" alt="">画像</button>
+      <button type="button" data-k="sheet" aria-pressed="false"><img src="sheet.svg" alt="">Excel</button>
+      <button type="button" data-k="markdown" aria-pressed="false"><img src="markdown.svg" alt="">Markdown</button>
+    </div>
+    <div class="window stage">
+      <img class="on" id="s-pdf" src="k0.webp" alt="OriでPDFのお品書きを開いた画面">
+      <img id="s-image" src="k1.webp" alt="Oriでラテの写真を使った画像を開いた画面">
+      <img class="left" id="s-sheet" src="k2.webp" alt="Oriで注文の一覧が入ったExcelファイルを開いた画面">
+      <img id="s-markdown" src="k3.webp" alt="Oriで写真と表の入ったMarkdownの会議メモを開いた画面">
+    </div>
+    <p class="small">Oriの実際の画面です。ファイルの中のコーヒー店は架空のものです。</p>
+  </div>
+</div>
+
+<main>
+  <section class="dark band film" id="film"><div class="wrap">
+    <h2>28秒で見る、Ori。</h2>
+    <video controls playsinline preload="metadata" poster="intro.webp" width="1600" height="900" src="intro.mp4" aria-label="Oriの紹介動画。音楽が流れます。説明はすべて画面の文字で出ます。"></video>
+  </div></section>
+
+  <section class="dark band html"><div class="wrap">
+    <h2>HTMLは、直すとすぐ変わる。</h2>
+    <p class="lead">左でコードを直すと、右の見た目も変わります。ブラウザーに切り替える必要はありません。</p>
+    <div class="window"><video id="loop" muted loop playsinline preload="none" poster="html.webp" width="1800" height="1012" src="html.mp4" aria-label="色と角の丸みの数字を書き換えると、コーヒー店のページが赤から茶色、青へ変わり、角が丸くなる"></video></div>
+  </div></section>
+
+  <section class="band types"><div class="wrap">
+    <h2>何のファイルか、色でわかる。</h2>
+    <p class="lead">種類ごとにアイコンと色を分けました。開いている間は、画面の上にも同じ色の帯が出ます。</p>
+    <ul>
+      <li><img src="pdf.svg" alt="PDF"></li><li><img src="image.svg" alt="画像"></li><li><img src="web.svg" alt="HTML"></li><li><img src="word.svg" alt="Word"></li>
+      <li><img src="sheet.svg" alt="Excel"></li><li><img src="slide.svg" alt="PowerPoint"></li><li><img src="markdown.svg" alt="Markdown"></li><li><img src="text.svg" alt="テキスト"></li>
+    </ul>
+  </div></section>
+
+  <section class="light band" id="light"><div class="wrap">
+    <h2>しかも、軽い。</h2>
+    <dl class="nums">
+      <div><dt>起動して画面が出るまで</dt><dd>0.08<span>秒</span></dd></div>
+      <div><dt>何も開いていないときのメモリ</dt><dd>36<span>MB</span></dd></div>
+    </dl>
+    <p class="small">Windows 11、メモリ16GBのPCで5回ずつ測った中央値です。HTMLを表示している間は、メモリを約400MB使います。この軽さは元のWincから受け継いだもので、同じPCで測ったWincは0.08秒、35MBでした。<a href="https://github.com/nokonoko314/Ori/blob/main/COMPARISON.md">WincとOriの比較を見る</a></p>
+  </div></section>
+
+  <section class="band"><div class="wrap two">
+    <h2>Wincから生まれた、派生版です。</h2>
+    <div>
+      <p>PDF、Word、Excel、画像、Markdownの表示は、元のソフト「Winc」の機能です。Oriでは、HTMLのプレビューと、種類別のアイコンと色の帯を足しました。</p>
+      <p>WincはDEEIX AIのソフトです。OriはDEEIX AIの公式配布物ではありません。Wincと同じGPL-3.0-or-laterで、ソースコードを公開しています。</p>
+      <div class="btns"><a class="btn" href="https://github.com/DEEIX-AI/Winc">元のWincを見る</a><a class="btn" href="https://github.com/nokonoko314/Ori">Oriのソースコードを見る</a></div>
+    </div>
+  </div></section>
+
+  <section class="band ask" id="ask"><div class="wrap two">
+    <h2>よくある質問</h2>
+    <div>
+      <details><summary>日本語で使えますか？</summary><p>日本語のファイルは表示できます。メニューは英語と中国語だけで、日本語にはなっていません。</p></details>
+      <details><summary>どのWindowsで動きますか？</summary><p>動作を確認したのはWindows 11だけです。</p></details>
+      <details><summary>開くときに警告が出ます</summary><p>発行元の証明書を付けていないので、初めて開くときにWindowsの警告が出ることがあります。</p></details>
+      <details><summary>新しい版はどう入れますか？</summary><p>起動したときと、そのあと1日に1回、新しい版があるかをGitHubに確認します。見つかると画面の下に更新ボタンが出ます。確認は設定画面でオフにできます。</p></details>
+      <details><summary>HTMLを見たあと、メモリは減りますか？</summary><p>別のファイルに移って約20秒たつと、HTMLの表示に使う部分が終了します。</p></details>
+      <details><summary>右クリックから開けますか？</summary><p>展開したフォルダーの register.ps1 をPowerShellで実行すると、右クリックメニューに「Oriで開く」が加わります。</p></details>
+    </div>
+  </div></section>
+
+  <section class="dark band get" id="get"><div class="wrap">
+    <h2>Oriをダウンロード</h2>
+    <ol>
+      <li>GitHubのページで「Ori-（版）-windows-x64.zip」を選びます。大きさは約17MBです。</li>
+      <li>好きなフォルダーに展開して、ori.exeを開きます。Program Filesのような、書き込みに管理者の権限が要る場所は避けてください。</li>
+    </ol>
+    <div class="btns"><a class="btn main" href="https://github.com/nokonoko314/Ori/releases/latest">GitHubでダウンロード</a></div>
+    <p class="small" style="margin-top:20px">無料。Windows用。</p>
+  </div></section>
+</main>
+<footer><div class="wrap">
+  <a class="made" href="https://nokonoko314.github.io/forma-nova/"><span>派生版の制作</span><img src="forma-nova.svg" alt="Forma Nova" width="578" height="150"></a>
+  <a href="https://github.com/nokonoko314/Ori">GitHub</a>
+</div></footer>
+<script>
+const hero=document.getElementById('hero'),btns=[...document.querySelectorAll('.pick button')];
+btns.forEach(b=>b.onclick=()=>{
+  btns.forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);document.getElementById('s-'+x.dataset.k).classList.toggle('on',on)});
+  hero.style.setProperty('--now',`var(--${b.dataset.k})`);
+});
+// 画面に入っている間だけ再生する。動きを減らす設定のときは、再生ボタンだけを出す。
+const loop=document.getElementById('loop');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)loop.controls=true;
+else new IntersectionObserver(([e])=>{e.isIntersecting?loop.play().catch(()=>{loop.controls=true}):loop.pause()},{threshold:.3}).observe(loop);
+</script>
+</body>
+</html>

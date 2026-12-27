@@ -2,7 +2,9 @@
 
 # Ori
 
-Ori は、HTML の見た目をアプリの中で確認できる、Windows 用の軽いエディターです。[Winc](https://github.com/DEEIX-AI/Winc) 0.3.1030 に変更を加えた派生版で、DEEIX AI の公式配布物ではありません。
+PDF、画像、Excel、HTML などの見た目を、1つのアプリで確認できる Windows 用の軽いエディターです。[Winc](https://github.com/DEEIX-AI/Winc) 0.3.1030 に変更を加えた派生版で、DEEIX AI の公式配布物ではありません。派生版の制作：[Forma Nova](https://nokonoko314.github.io/forma-nova/)
+
+**[紹介ページと28秒の動画を見る](https://nokonoko314.github.io/Ori/)**
 
 ![HTMLファイルを開いたOriの画面](./brand/screenshot.png)
 
