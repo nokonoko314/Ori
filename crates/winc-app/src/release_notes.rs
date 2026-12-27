@@ -11,7 +11,7 @@ use winc_i18n::Locale;
 mod tests;
 
 /// 更新日志所在的地址，其后接语言对应的文件名。
-const NOTES: &str = "https://winc.si/releases/notes/";
+const NOTES: &str = "https://raw.githubusercontent.com/nokonoko314/Ori/main/release/ori/";
 
 /// 请求更新日志的等待上限（秒），与请求 appcast 的上限相同：两者是同一站点上大小相近的文件。
 const TIMEOUT: u64 = 15;
@@ -35,8 +35,7 @@ pub enum Scope {
 /// 返回语言 `locale` 的更新日志的地址。
 pub(crate) fn url(locale: Locale) -> String {
     let file = match locale {
-        Locale::ZhCn => "zh-cn.md",
-        Locale::EnUs => "en.md",
+        Locale::ZhCn | Locale::EnUs => "notes.md",
     };
     format!("{NOTES}{file}")
 }
@@ -45,16 +44,14 @@ pub(crate) fn url(locale: Locale) -> String {
 #[cfg_attr(target_os = "macos", allow(dead_code))]
 pub(crate) fn downloads(locale: Locale) -> &'static str {
     match locale {
-        Locale::ZhCn => "https://winc.si/zh-cn/downloads",
-        Locale::EnUs => "https://winc.si/downloads",
+        Locale::ZhCn | Locale::EnUs => "https://github.com/nokonoko314/Ori/releases",
     }
 }
 
 /// 返回语言 `locale` 的、在浏览器中查看完整更新日志的页面地址。
 pub(crate) fn page(locale: Locale) -> &'static str {
     match locale {
-        Locale::ZhCn => "https://winc.si/zh-cn/downloads#changelog",
-        Locale::EnUs => "https://winc.si/downloads#changelog",
+        Locale::ZhCn | Locale::EnUs => "https://github.com/nokonoko314/Ori/releases",
     }
 }
 

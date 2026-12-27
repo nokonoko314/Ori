@@ -29,7 +29,20 @@ HTML を表示している間は、WebView2 の分を含めて約 400 MB を使�
 
 ## 使い方
 
-ビルド済みのファイルは配布していません。Rust と Visual Studio Build Tools を入れてから、PowerShell で実行します。
+1. [Releases](https://github.com/nokonoko314/Ori/releases/latest) から `Ori-（版）-windows-x64.zip` をダウンロードします。
+2. 好きなフォルダーに展開して、`ori.exe` を開きます。`Program Files` のような、書き込みに管理者の権限が要る場所は避けてください。
+
+右クリックメニューに「Oriで開く」を追加するときは、展開したフォルダーの `register.ps1` を PowerShell で実行します。
+
+`ori.exe` には発行元の証明書を付けていないので、初めて開くときに Windows の警告が出ることがあります。
+
+### 自動更新
+
+起動したときと、そのあと1日に1回、新しい版があるかを GitHub に確認します。見つかると画面下の帯に更新ボタンが出ます。ボタンを押すとダウンロードし、再起動すると新しい版に替わります。設定が入っている `data` フォルダーは変わりません。確認は設定画面でオフにできます。
+
+### 自分でビルドする
+
+Rust と Visual Studio Build Tools を入れてから、PowerShell で実行します。
 
 ```powershell
 .\build.ps1 -Out "$env:USERPROFILE\Apps\Ori"
@@ -42,7 +55,7 @@ HTML を表示している間は、WebView2 の分を含めて約 400 MB を使�
 
 - 動作を確認したのは Windows 11 だけです。
 - メニューは英語と中国語だけで、日本語にはなっていません。
-- Winc の自動更新は届きません。
+- Winc の新しい版は、そのままでは届きません。Ori に取り込んで公開したときに、Ori の更新として届きます。
 - 個人で使うために作ったものなので、質問や不具合の報告に対応できないことがあります。
 
 ## ライセンス

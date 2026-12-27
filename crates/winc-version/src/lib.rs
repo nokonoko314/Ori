@@ -6,3 +6,37 @@
 
 /// 产品版本号，例如 `0.1.592`。
 pub const VERSION: &str = include_str!("../../../VERSION").trim_ascii();
+
+/// 所基于的 Winc 版本，例如 [`VERSION`] 为 `0.3.1030.1` 时是 `0.3.1030`。
+///
+/// Ori 的版本号在 Winc 的三段版本号之后再加一段。插件清单里的版本范围只接受三段版本号，也以
+/// Winc 的版本为准，因此与插件有关的地方都用本常量。
+pub const WINC: &str = base(VERSION);
+
+/// 返回 `version` 的前三段；不足四段时原样返回。
+const fn base(version: &str) -> &str {
+    let bytes = version.as_bytes();
+    let (mut at, mut dots) = (0, 0);
+    while at < bytes.len() {
+        if bytes[at] == b'.' {
+            dots += 1;
+            if dots == 3 {
+                return version.split_at(at).0;
+            }
+        }
+        at += 1;
+    }
+    version
+}
+
+#[cfg(test)]
+mod tests {
+    use super::base;
+
+    #[test]
+    fn the_winc_version_is_the_first_three_parts() {
+        assert_eq!(base("0.3.1030.1"), "0.3.1030");
+        assert_eq!(base("0.3.1030.12"), "0.3.1030");
+        assert_eq!(base("0.3.1030"), "0.3.1030");
+    }
+}

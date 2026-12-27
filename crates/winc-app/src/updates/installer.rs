@@ -1,4 +1,6 @@
-//! Windows：按安装包留下的标记区分 NSIS、MSI，便携版不检查更新。
+//! Windows：按安装包留下的标记区分 NSIS、MSI 和 Ori 的 zip 版；没有标记的便携版只提醒。
+//!
+//! Ori 的 zip 版（标记为 `zip`）由更新进程解压后逐个替换文件，不碰 `data`，失败时恢复原来的文件。
 //!
 //! 更新包通过签名核对后交给独立的 PowerShell 进程；它等应用退出后运行相应的静默安装命令，
 //! 要求过重新启动时再启动新版本。MSI 的计算机级安装在需要时请求提升权限。
@@ -48,6 +50,8 @@ pub(super) enum Kind {
     Nsis,
     /// 计算机级 MSI 安装。
     Msi,
+    /// Ori 的 zip 版：解压到任意目录即可使用。
+    Zip,
 }
 
 impl Kind {
@@ -56,6 +60,7 @@ impl Kind {
         match self {
             Self::Nsis => "nsis",
             Self::Msi => "msi",
+            Self::Zip => "zip",
         }
     }
 
@@ -64,6 +69,7 @@ impl Kind {
         match self {
             Self::Nsis => "exe",
             Self::Msi => "msi",
+            Self::Zip => "zip",
         }
     }
 }
@@ -74,6 +80,7 @@ fn kind_at(exe: &Path) -> Option<Kind> {
     match marker.trim() {
         "nsis" => Some(Kind::Nsis),
         "msi" => Some(Kind::Msi),
+        "zip" => Some(Kind::Zip),
         _ => None,
     }
 }
@@ -101,7 +108,7 @@ pub fn prepare(
     progress: &dyn Fn(u8),
 ) -> Result<PathBuf, String> {
     let kind = kind_at(exe).ok_or_else(|| t!("settings-updates-error-location").to_owned())?;
-    let dir = std::env::temp_dir().join("winc-update");
+    let dir = std::env::temp_dir().join("ori-update");
     prepare_in(&dir, item, key, kind, progress)
 }
 
@@ -138,7 +145,7 @@ fn prepare_in(
 ///
 /// 避免安装失败后静默重启旧版又立刻进入下一轮更新死循环。
 pub fn take_last_error() -> Option<String> {
-    let dir = std::env::temp_dir().join("winc-update");
+    let dir = std::env::temp_dir().join("ori-update");
     take_last_error_in(&dir)
 }
 

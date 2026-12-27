@@ -355,7 +355,7 @@ fn inspect_zip(zip: &Archive<'_>, prefix: &str) -> Result<Plugin, String> {
         .ok_or_else(invalid)?
         .map_err(|_| invalid())?;
     let manifest = std::str::from_utf8(&manifest).map_err(|_| invalid())?;
-    let mut plugin = Plugin::parse(manifest, winc_version::VERSION)?;
+    let mut plugin = Plugin::parse(manifest, winc_version::WINC)?;
     let locales = locales::load_locales_from_zip(zip, prefix);
     plugin.apply_locales(&locales, crate::current_locale());
     Ok(plugin)

@@ -18,7 +18,7 @@ function Wait-Unlocked([string]$directory, [string[]]$paths, [int]$timeoutSecond
     $prefix = [IO.Path]::GetFullPath($directory).TrimEnd([char]92) + [char]92
     # Wait for sibling processes (winc-pty.exe, OpenConsole.exe) in the install folder, works even un-elevated for MSI.
     while ([DateTime]::UtcNow -lt $deadline) {
-        $alive = @(Get-Process -Name winc,winc-pty,OpenConsole -ErrorAction SilentlyContinue | Where-Object {
+        $alive = @(Get-Process -Name ori,winc,winc-pty,OpenConsole -ErrorAction SilentlyContinue | Where-Object {
             $_.Path -and $_.Path.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)
         })
         if ($alive.Count -eq 0) { break }
@@ -42,6 +42,69 @@ function Wait-Unlocked([string]$directory, [string[]]$paths, [int]$timeoutSecond
         if (-not $locked) { return }
         Start-Sleep -Milliseconds 200
     }
+}
+# Replaces the files of a zip installation. The user's settings in `data` are never touched, and
+# the previous files are put back when any step fails.
+function Install-Zip([IO.Stream]$package, [string]$directory, [string]$work, [string]$program) {
+    Add-Type -AssemblyName System.IO.Compression
+    $new = Join-Path $work 'new'
+    $old = Join-Path $work 'old'
+    foreach ($path in $new, $old) {
+        if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Recurse -Force }
+        [void][IO.Directory]::CreateDirectory($path)
+    }
+    $prefix = [IO.Path]::GetFullPath($new).TrimEnd([char]92) + [char]92
+    $names = @()
+    $package.Position = 0
+    $zip = New-Object IO.Compression.ZipArchive($package, [IO.Compression.ZipArchiveMode]::Read, $true)
+    try {
+        foreach ($entry in $zip.Entries) {
+            if (-not $entry.Name) { continue }
+            $target = [IO.Path]::GetFullPath((Join-Path $new $entry.FullName))
+            if (-not $target.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) {
+                throw 'the update package contains an unsafe path'
+            }
+            $name = $target.Substring($prefix.Length)
+            if ($name.Split([char]92)[0] -eq 'data') { continue }
+            [void][IO.Directory]::CreateDirectory((Split-Path -Parent $target))
+            $from = $entry.Open()
+            try {
+                $to = [IO.File]::Create($target)
+                try { $from.CopyTo($to) } finally { $to.Dispose() }
+            } finally { $from.Dispose() }
+            $names += $name
+        }
+    } finally { $zip.Dispose() }
+    if ($names -notcontains $program) { throw 'the update package does not contain the application' }
+    foreach ($name in $names) {
+        $current = Join-Path $directory $name
+        if (Test-Path -LiteralPath $current) {
+            $saved = Join-Path $old $name
+            [void][IO.Directory]::CreateDirectory((Split-Path -Parent $saved))
+            [IO.File]::Copy($current, $saved, $true)
+        }
+    }
+    $done = @()
+    try {
+        foreach ($name in $names) {
+            $current = Join-Path $directory $name
+            [void][IO.Directory]::CreateDirectory((Split-Path -Parent $current))
+            $done += $name
+            [IO.File]::Copy((Join-Path $new $name), $current, $true)
+        }
+    } catch {
+        $reason = $_
+        foreach ($name in $done) {
+            $current = Join-Path $directory $name
+            $saved = Join-Path $old $name
+            try {
+                if (Test-Path -LiteralPath $saved) { [IO.File]::Copy($saved, $current, $true) }
+                elseif (Test-Path -LiteralPath $current) { [IO.File]::Delete($current) }
+            } catch { Write-Error "could not restore $name" -ErrorAction Continue }
+        }
+        throw $reason
+    }
+    foreach ($path in $new, $old) { Remove-Item -LiteralPath $path -Recurse -Force -ErrorAction SilentlyContinue }
 }
 # Kept for the catch block: the environment variables are removed before the installer runs.
 $Log = if ($Setup) { Join-Path (Split-Path -Parent $Setup) 'install-error.log' }
@@ -76,6 +139,9 @@ try {
         $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
         if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { $parameters.Verb = 'RunAs' }
         $process = Start-Process @parameters
+    } elseif ($Installer -eq 'zip') {
+        Install-Zip $held $directory (Split-Path -Parent $Setup) (Split-Path -Leaf $Executable)
+        $process = [pscustomobject]@{ ExitCode = 0 }
     } else {
         # NSIS requires /D to be last and unquoted; it consumes the remaining command line.
         $process = Start-Process -FilePath $Setup -ArgumentList "/S /D=$directory" -Wait -PassThru

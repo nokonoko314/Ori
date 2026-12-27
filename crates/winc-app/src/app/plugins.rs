@@ -340,10 +340,10 @@ fn manifest_text(path: &Path) -> Result<String, String> {
 
 fn read_manifest(folder: &Path) -> Result<Plugin, String> {
     let text = manifest_text(&folder.join("plugin.json"))?;
-    let plugin = Plugin::parse(&text, winc_version::VERSION)?;
+    let plugin = Plugin::parse(&text, winc_version::WINC)?;
     if !plugin.compatible
         && official::is_official(&plugin.id)
-        && winc_config::compare_versions(winc_version::VERSION, official::WINC).is_lt()
+        && winc_config::compare_versions(winc_version::WINC, official::WINC).is_lt()
     {
         return Plugin::parse(&text, official::WINC);
     }

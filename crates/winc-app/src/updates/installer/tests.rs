@@ -37,11 +37,26 @@ fn a_verified_installer_is_kept_for_exit() {
     let setup = prepare_in(&dir, &item, &key.verifying_key(), Kind::Msi, &|_| {}).unwrap();
     assert_eq!(setup.extension().unwrap(), "msi");
     assert_eq!(std::fs::read(&setup).unwrap(), bytes);
+    let zip = prepare_in(&dir, &item, &key.verifying_key(), Kind::Zip, &|_| {}).unwrap();
+    assert_eq!(zip.extension().unwrap(), "zip");
+    let setup = prepare_in(&dir, &item, &key.verifying_key(), Kind::Msi, &|_| {}).unwrap();
     // 核对过的内容的摘要记了下来，安装前由更新进程再比对。
     let verified = VERIFIED.lock().unwrap().clone();
     let sha256 = "8c2c3f289557cbc430c7b0b40c01a0a0b535fa68c1abdff3cecf6d2d8eb5a7d2";
     assert_eq!(verified, Some((setup, sha256.to_owned())));
     let _ = std::fs::remove_dir_all(&root);
+}
+
+/// 标记决定更新方式：zip 版由应用自己更新，没有标记时只提醒。
+#[test]
+fn the_marker_selects_the_update_kind() {
+    let dir = std::env::temp_dir().join(format!("ori-marker-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let exe = dir.join("ori.exe");
+    assert_eq!(kind_at(&exe), None);
+    std::fs::write(dir.join("winc-installation"), "zip\r\n").unwrap();
+    assert_eq!(kind_at(&exe), Some(Kind::Zip));
+    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]
