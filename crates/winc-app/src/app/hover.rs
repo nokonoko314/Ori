@@ -60,6 +60,8 @@ pub enum Hover {
     MarkdownToc(crate::app::preview::markdown::TocTarget),
     /// 图片标签右下角的 GIF 播放与暂停按钮。
     GifToggle,
+    /// 動画と音声の操作の列にあるもの。
+    Media(crate::app::preview::media::MediaTool),
     /// PDF 预览右下角工具栏上的按钮。
     PdfTool(crate::app::preview::pdf::PdfTool),
     /// LaTeX 预览右上角的编译状态（有错误时）。
@@ -222,6 +224,7 @@ impl Hover {
                 | Hover::TabList
                 | Hover::Preview(_)
                 | Hover::GifToggle
+                | Hover::Media(_)
                 | Hover::Problem(_)
                 | Hover::BarButton(_)
                 | Hover::ViewTab(_)

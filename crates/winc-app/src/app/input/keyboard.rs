@@ -624,6 +624,10 @@ impl App {
         {
             return;
         }
+        #[cfg(windows)]
+        if self.media_key(event.key, cmd) {
+            return;
+        }
         // 改动卡片开着时 `Esc` 先关卡片。
         if self.git.changes.popup.is_some() && *event.key == Key::Named(NamedKey::Escape) {
             self.git.changes.popup = None;

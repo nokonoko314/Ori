@@ -196,6 +196,7 @@ editor-unsupported-docx = Word 文書
 editor-unsupported-pptx = PowerPoint プレゼンテーション
 editor-unsupported-epub = EPUB 書籍
 editor-unsupported-pdf = PDF 文書
+editor-unsupported-media = 動画または音声
 editor-unsupported-binary = バイナリファイルか、対応していない文字コードのため、プレビューできません（{ $size }）
 editor-unsupported-too-large = ファイルが大きすぎてプレビューできません（{ $size } GB、上限 { $limit } GB）
 editor-unsupported-unreadable = プレビューできません: { $reason }

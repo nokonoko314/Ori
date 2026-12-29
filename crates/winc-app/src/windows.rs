@@ -17,6 +17,7 @@ mod drag;
 mod file_dialog;
 mod file_drop;
 mod jump_list;
+pub(crate) mod media;
 mod pointer;
 mod reveal;
 mod shortcut_icon;

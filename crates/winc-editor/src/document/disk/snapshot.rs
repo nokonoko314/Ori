@@ -23,6 +23,8 @@ pub(super) fn content(
         OpenedContent::Epub(mtime())
     } else if !as_text && winc_preview::pdf::is_pdf(path) {
         OpenedContent::Pdf(mtime())
+    } else if !as_text && !winc_backend::is_remote(path) && winc_preview::media::is_media(path) {
+        OpenedContent::Media(mtime())
     } else {
         OpenedContent::Text(load())
     }
