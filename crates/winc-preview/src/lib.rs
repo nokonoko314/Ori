@@ -15,6 +15,7 @@ pub mod epub;
 pub mod image;
 pub mod latex;
 pub mod markdown;
+pub mod media;
 mod ooxml;
 pub mod pdf;
 pub mod pptx;

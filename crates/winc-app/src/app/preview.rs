@@ -13,6 +13,7 @@ use crate::app::{App, NoticeKind, UserEvent};
 pub(crate) mod images;
 pub(crate) mod latex;
 pub(crate) mod markdown;
+pub(crate) mod media;
 pub(crate) mod pdf;
 pub(crate) mod tables;
 #[cfg(windows)]

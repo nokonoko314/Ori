@@ -359,6 +359,10 @@ impl App {
             Drag::MarkdownTocDivider { start, size } => {
                 self.drag_markdown_toc(size + (x - start));
             }
+            Drag::Media(_tool) => {
+                #[cfg(windows)]
+                self.drag_media(_tool, x);
+            }
             Drag::PaneDivider { index } => self.drag_pane_divider(index, (x, y)),
             Drag::TerminalSplit { index } => self.drag_terminal_split(index, (x, y)),
             Drag::TerminalGroupSplit { index } => self.drag_terminal_group_split(index, (x, y)),

@@ -24,7 +24,7 @@ impl App {
     }
 
     /// 部品は常に手前に出るため、編集領域に重なるものを開いている間は隠す。
-    fn web_covered(&self) -> bool {
+    pub(super) fn web_covered(&self) -> bool {
         self.overlays.alert.is_some()
             || self.overlays.has_dialog()
             || self.overlays.color_picker.is_some()
@@ -33,7 +33,7 @@ impl App {
             || self.settings.open
     }
 
-    fn parent_window(&self) -> Option<isize> {
+    pub(super) fn parent_window(&self) -> Option<isize> {
         use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
         match self.window.handle.as_ref()?.window_handle().ok()?.as_raw() {
             RawWindowHandle::Win32(handle) => Some(handle.hwnd.get()),

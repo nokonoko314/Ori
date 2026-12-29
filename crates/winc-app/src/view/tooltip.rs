@@ -110,6 +110,8 @@ pub(super) fn draw_tooltip(app: &mut App, frame: &mut Frame<'_>) {
     use crate::app::git::log::LogTarget;
     let place = match app.pointer.hover {
         Hover::RulerChange(_) | Hover::MarkdownInsert(..) => TipPlace::Beside,
+        // 上に出すと、映像の子ウィンドウの裏に隠れる。
+        Hover::Media(_) => TipPlace::Beside,
         // 列表的一行：提示从开始悬停时鼠标的位置开始。
         Hover::Log(
             LogTarget::Row(_)
@@ -253,6 +255,20 @@ fn button_tip(app: &App) -> Option<(Rect, String)> {
             }
             .to_owned(),
         ),
+        #[cfg(windows)]
+        Hover::Media(tool) => {
+            use crate::app::preview::media::MediaTool;
+            let status = app.window.media.status()?;
+            let text = match tool {
+                MediaTool::Play if status.playing => t!("preview-media-pause"),
+                MediaTool::Play => t!("preview-media-play"),
+                MediaTool::Mute if status.muted => t!("preview-media-unmute"),
+                MediaTool::Mute => t!("preview-media-mute"),
+                MediaTool::Seek | MediaTool::Volume => return None,
+            };
+            let rect = (app.hits.media.iter()).find_map(|(r, t)| (*t == tool).then_some(*r))?;
+            (rect, text.to_owned())
+        }
         Hover::Commit(crate::app::CommitTarget::Generate) => (
             app.commit_parts().generate?,
             match app.git.commit.generating.running() {

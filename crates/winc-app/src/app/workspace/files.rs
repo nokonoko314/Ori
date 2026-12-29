@@ -713,6 +713,12 @@ impl App {
                 _ => {}
             }
         }
+        #[cfg(windows)]
+        if self.editor.documents[index].unsupported == Some(winc_editor::Unsupported::Media)
+            && action == PlaceholderAction::Retry
+        {
+            return self.retry_media();
+        }
         let Some(path) = self.editor.documents[index].path.clone() else {
             return;
         };

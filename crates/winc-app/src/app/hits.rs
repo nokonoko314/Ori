@@ -242,6 +242,8 @@ pub struct Hits {
     pub(crate) pdf_thumbs: Vec<(Rect, f32)>,
     /// 图片标签右下角播放与暂停按钮的位置。
     pub(crate) gif_toggle: Rect,
+    /// 動画と音声の操作の列にあるものの位置。
+    pub(crate) media: Vec<(Rect, crate::app::preview::media::MediaTool)>,
     /// PDF 预览右下角工具栏上各按钮的位置。
     pub(crate) pdf_tools: Vec<(Rect, crate::app::preview::pdf::PdfTool)>,
     /// LaTeX 预览右上角编译状态的位置；没有错误时为空矩形。
@@ -344,6 +346,7 @@ impl Hits {
             selection_tools,
             pdf_thumbs,
             gif_toggle,
+            media,
             pdf_tools,
             latex_status,
             install_links,
@@ -430,6 +433,7 @@ impl Hits {
         markdown_toc_ellipsized.clear();
         pdf_thumbs.clear();
         *gif_toggle = Rect::default();
+        media.clear();
         pdf_tools.clear();
         *latex_status = Rect::default();
         install_links.clear();

@@ -9,6 +9,8 @@ mod glyphs;
 mod hex;
 pub(super) mod hint;
 pub(super) mod kind_band;
+#[cfg(windows)]
+mod media;
 mod minimap;
 mod picture;
 mod placeholder;
@@ -254,6 +256,13 @@ fn draw_surface(app: &mut App, frame: &mut Frame<'_>) -> Option<usize> {
         });
         return None;
     }
+    #[cfg(windows)]
+    if app.editor.documents[index].unsupported == Some(Unsupported::Media)
+        && app.editor.documents[index].hex.is_none()
+    {
+        media::draw(app, frame, index);
+        return None;
+    }
     // PDF 与 PPTX：逐页显示；打开失败时说明原因。
     if app.editor.documents[index]
         .unsupported
@@ -372,7 +381,8 @@ fn draw_surface(app: &mut App, frame: &mut Frame<'_>) -> Option<usize> {
             | Unsupported::Docx
             | Unsupported::Pptx
             | Unsupported::Epub
-            | Unsupported::Pdf => &[
+            | Unsupported::Pdf
+            | Unsupported::Media => &[
                 (Retry, t!("editor-retry")),
                 (Reveal, system::reveal_label()),
             ],

@@ -293,6 +293,7 @@ impl App {
                 return Hover::MarkdownToc(crate::app::preview::markdown::TocTarget::Divider);
             }
             Drag::DiffSplit { .. } => return Hover::None,
+            Drag::Media(tool) => return Hover::Media(tool),
             _ if self.tree_dragging().is_some()
                 || self.commit_dragging().is_some()
                 || self.tab_dragging() =>
@@ -354,6 +355,7 @@ impl App {
                 Hover::None
             }
             Target::GifToggle => Hover::GifToggle,
+            Target::Media(tool) => Hover::Media(tool),
             Target::PdfTool(tool) => Hover::PdfTool(tool),
             Target::LatexStatus => Hover::LatexStatus,
             Target::LatexProblem(line) => Hover::LatexProblem(line),
@@ -923,6 +925,9 @@ impl App {
         if self.hits.gif_toggle.contains(x, y) && self.gif_playing().is_some() {
             return Target::GifToggle;
         }
+        if let Some(tool) = hit(&self.hits.media, x, y) {
+            return Target::Media(tool);
+        }
         if let Some(tool) = hit(&self.hits.pdf_tools, x, y) {
             return Target::PdfTool(tool);
         }
@@ -1343,6 +1348,8 @@ pub(super) enum Target {
     PdfThumb(f32),
     /// 图片标签右下角的 GIF 播放与暂停按钮。
     GifToggle,
+    /// 動画と音声の操作の列にあるもの。
+    Media(crate::app::preview::media::MediaTool),
     /// PDF 预览右下角工具栏上的按钮。
     PdfTool(crate::app::preview::pdf::PdfTool),
     /// LaTeX 预览右上角的编译状态：点击列出各处错误。

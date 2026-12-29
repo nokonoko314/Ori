@@ -230,6 +230,8 @@ enum OpenedContent {
     Epub(Option<Stamp>),
     /// PDF：只有修改时间，读取和渲染另外做。
     Pdf(Option<Stamp>),
+    /// 動画か音声の更新時刻。内容は界面側の再生部品が読む。
+    Media(Option<Stamp>),
     /// 十六进制视图：打开的文件，字节按需读取。
     Hex(Box<crate::hex::HexView>),
     /// 二进制文件：记录大小和修改时间，外部换回文本或再次修改时可重新检测。
@@ -750,6 +752,7 @@ impl Document {
                     | Unsupported::Pptx
                     | Unsupported::Epub
                     | Unsupported::Pdf
+                    | Unsupported::Media
             )
         ) {
             let mtime = metadata.and_then(|m| m.modified);
@@ -1228,6 +1231,11 @@ impl Document {
             OpenedContent::Pdf(mtime) => {
                 document.readonly = true;
                 document.unsupported = Some(Unsupported::Pdf);
+                document.disk_mtime = mtime;
+            }
+            OpenedContent::Media(mtime) => {
+                document.readonly = true;
+                document.unsupported = Some(Unsupported::Media);
                 document.disk_mtime = mtime;
             }
             OpenedContent::Hex(view) => {

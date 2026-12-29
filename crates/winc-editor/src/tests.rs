@@ -320,6 +320,26 @@ fn external_reload_switches_between_text_and_binary() {
     std::fs::remove_dir_all(&dir).unwrap();
 }
 
+#[cfg(windows)]
+#[test]
+fn media_files_open_without_reading_their_content() {
+    let dir = crate::test_util::scratch("media");
+    let mut editor = Editor::default();
+    for name in ["a.mp4", "b.MP3", "c.wav"] {
+        let file = dir.join(name);
+        std::fs::write(&file, [0u8, 1, 2]).unwrap();
+        let index = editor.open(&file);
+        let doc = &mut editor.documents[index];
+        assert_eq!(doc.unsupported, Some(Unsupported::Media), "{name}");
+        assert!(doc.readonly && !doc.shows_text());
+        assert_eq!(doc.sync_with_disk().unwrap(), DiskChange::Unchanged);
+    }
+    // 「そのまま開く」を選んだときは、これまでどおり文字として読む。
+    let as_text = Document::open_binary(DocumentId(9), dir.join("a.mp4")).unwrap();
+    assert_eq!(as_text.unsupported, None);
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
 #[test]
 fn unopenable_files_get_a_placeholder_tab() {
     let dir = crate::test_util::scratch("placeholder");

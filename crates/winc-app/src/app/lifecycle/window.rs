@@ -692,7 +692,10 @@ impl App {
             (self.frame.frame_log).record(elapsed, refresh, size, reclaimed);
         }
         #[cfg(windows)]
-        self.sync_web_preview();
+        {
+            self.sync_web_preview();
+            self.sync_media();
+        }
         self.refresh_hover();
         if let Some(then) = self.frame.after_paint.take() {
             then(self);
@@ -879,6 +882,9 @@ pub struct WindowState {
     /// HTML 预览的浏览器组件；须在窗口句柄之前释放，因此排在最前。
     #[cfg(windows)]
     pub(crate) web: crate::windows::webview::WebPreview,
+    /// 動画と音声の再生。同じ理由で前に置く。
+    #[cfg(windows)]
+    pub(crate) media: crate::windows::media::MediaPlayer,
     pub(in crate::app) handle: Option<Arc<Window>>,
     /// 是否由应用绘制标题栏和窗口按钮（见 `lifecycle::title_bar`）。
     pub(crate) controls: bool,
@@ -949,6 +955,8 @@ impl Default for WindowState {
         Self {
             #[cfg(windows)]
             web: Default::default(),
+            #[cfg(windows)]
+            media: Default::default(),
             handle: None,
             controls: false,
             buttons: WindowControls::default(),
