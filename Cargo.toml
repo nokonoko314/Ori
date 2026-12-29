@@ -8,8 +8,8 @@ edition = "2024"
 rust-version = "1.91"
 publish = false
 license = "GPL-3.0-or-later"
-repository = "https://github.com/DEEIX-AI/Winc"
-homepage = "https://winc.si"
+repository = "https://github.com/nokonoko314/Ori"
+homepage = "https://nokonoko314.github.io/Ori/"
 
 [workspace.dependencies]
 winc-config = { path = "crates/winc-config" }

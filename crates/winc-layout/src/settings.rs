@@ -295,12 +295,10 @@ pub enum Setting {
     Website,
     /// 「关于」页的源代码仓库（GitHub）链接。
     Repository,
-    /// 「关于」页的社区群组（Telegram）链接。
-    Community,
-    /// 「关于」页的 Discord 邀请链接。
-    Discord,
-    /// 「关于」页的赞助页链接。
-    Sponsor,
+    /// 「关于」页的问题反馈页（GitHub Issues）链接。
+    Issues,
+    /// 「关于」页的原软件（Winc）仓库链接。
+    Upstream,
     /// 「关于」页的开源许可：许可证名称，链接到许可证全文。
     License,
     /// 界面字体。

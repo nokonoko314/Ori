@@ -6,14 +6,8 @@ use super::Setting;
 use crate::{SETTINGS_GLYPH_PAD, SETTINGS_LOGO};
 use cpui_render::Rect;
 
-/// 社区群组（Telegram）的地址。
-const COMMUNITY_URL: &str = "https://t.me/deeix_chat";
-
-/// Discord 社区的邀请地址。
-const DISCORD_URL: &str = "https://discord.gg/6jd567tUkH";
-
-/// 官网赞助页的地址：页面上列出各种赞助方式，渠道变化时不必改动应用。
-const SPONSOR_URL: &str = "https://winc.si/sponsor";
+/// 原软件 Winc 的仓库地址。Winc 的社区群组和赞助页不列出：Ori 的问题不应送到那里。
+const UPSTREAM_URL: &str = "https://github.com/DEEIX-AI/Winc";
 
 /// 链接文字与其后外链箭头之间的距离，加上箭头的宽度（逻辑像素）。
 pub const LINK_ICON_W: f32 = 6.0 + 9.0;
@@ -76,7 +70,7 @@ pub fn legal_lines() -> [String; LEGAL_LINES] {
     ]
 }
 
-/// 返回「关于」页中链接的显示名（如「winc.si」）；不是链接时返回 `None`。
+/// 返回「关于」页中链接的显示名（如「nokonoko314/Ori」）；不是链接时返回 `None`。
 ///
 /// 官网、仓库和许可证取自 `Cargo.toml` 的 `homepage`、`repository` 和 `license`；更新日志在
 /// 应用内打开，显示「查看」。
@@ -85,13 +79,12 @@ pub fn about_value(setting: Setting) -> Option<String> {
         Setting::ReleaseNotes => return Some(t!("settings-release-notes-view").to_owned()),
         Setting::Website => env!("CARGO_PKG_HOMEPAGE"),
         Setting::Repository => env!("CARGO_PKG_REPOSITORY"),
-        Setting::Community => COMMUNITY_URL,
-        Setting::Discord => DISCORD_URL,
-        Setting::Sponsor => SPONSOR_URL,
+        Setting::Issues => return Some("GitHub Issues".to_owned()),
+        Setting::Upstream => UPSTREAM_URL,
         Setting::License => env!("CARGO_PKG_LICENSE"),
         _ => return None,
     };
-    let text = text.trim_start_matches("https://");
+    let text = text.trim_start_matches("https://").trim_end_matches('/');
     Some(text.strip_prefix("github.com/").unwrap_or(text).to_owned())
 }
 
@@ -101,9 +94,8 @@ pub fn about_link(setting: Setting) -> Option<String> {
     Some(match setting {
         Setting::Website => env!("CARGO_PKG_HOMEPAGE").to_owned(),
         Setting::Repository => repository.to_owned(),
-        Setting::Community => COMMUNITY_URL.to_owned(),
-        Setting::Discord => DISCORD_URL.to_owned(),
-        Setting::Sponsor => SPONSOR_URL.to_owned(),
+        Setting::Issues => format!("{repository}/issues"),
+        Setting::Upstream => UPSTREAM_URL.to_owned(),
         Setting::License => format!("{repository}/blob/HEAD/LICENSE"),
         _ => return None,
     })
